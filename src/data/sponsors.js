@@ -56,6 +56,16 @@ const tiers = [
     tier: 2,
     sponsors: [
       {
+        name: 'x6.ai',
+        url: 'https://console.x6.ai/register?code=5LRJSi67',
+        logo: {
+          src: 'https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/x6-ai.png',
+          w: 210,
+          h: 84
+        },
+        ink: { x: 29, y: 15, w: 152, h: 54 }
+      },
+      {
         name: 'Shengsuanyun (胜算云)',
         url: 'https://www.shengsuanyun.com/zh/?from=Electerm',
         logo: {
