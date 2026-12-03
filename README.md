@@ -32,8 +32,8 @@ Besides the mainstream Windows / macOS / Linux / Android platforms, electerm als
 - Terminal background image and transparent window
 - Quick commands, UI / terminal themes
 - Sync bookmarks / themes / quick commands to GitHub / Gitee secret gist, WebDAV, a custom server, or electerm cloud
-- Integrated AI assistant for command suggestions, script writing, explaining selected content, and creating bookmarks / themes
-- MCP (Model Context Protocol) widget for AI assistant and external tool integration
+- Integrated AI assistant for command suggestions, script writing, explaining selected content, image attachments, multiple saved configs, and creating bookmarks / themes; Agent mode with manual / auto approval can run tasks, create themes / quick commands / bookmarks, and update app settings
+- MCP (Model Context Protocol) widget for AI assistant and external tool integration — start from the GUI or at launch with `--mcp` / `--mcp-config-file`
 - Deep link support, e.g. `ssh://user@host:22`, `telnet://192.168.2.31:34554`
 - Command-line usage
 

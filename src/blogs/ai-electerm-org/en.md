@@ -74,9 +74,10 @@ The AI panel is docked next to your sessions, and the free endpoint gives you th
 - **Explain a selection.** Highlight output you do not recognise — or a one-liner you copied from Stack Overflow — and ask what it does before you run it.
 - **Fix a failure.** Paste the command and its stderr; get the corrected version back.
 - **Write scripts.** Multi-line bash or Python, formatted in markdown.
+- **Attach images and files.** Drag-and-drop or use the attach button: PNG/JPEG/WebP/GIF images (up to 5 MB per message) and text files (up to 100 KB per message).
 - **Create bookmarks from a description.** Bookmarks have about forty fields. Describe the machine instead of filling in the form. Video: [Electerm Use AI to Create Bookmarks](/videos/electerm-use-ai-to-create-bookmarks/).
 - **Draft a theme.** Describe a palette and let the model produce the theme JSON, then fine-tune it in the visual editor. Video: [Electerm Theme Settings and Editing](/videos/electerm-theme-settings-and-editing/).
-- **Agent mode.** Switch the panel from **Ask** to **Agent** and it plans shell steps, runs them, reads the output, and continues — with your approval gates.
+- **Agent mode.** Switch the panel from **Ask** to **Agent** and it plans shell steps, runs them, reads the output, and continues — with **manual or auto approval**, your choice. It can also create themes, quick commands and bookmarks, and discover and update app settings.
 
 Answers come back as markdown, and code blocks carry two actions: **copy**, and **run in terminal**. That second one is the reason the AI panel is useful rather than decorative — the command goes straight into the active session. It strips blank lines and `#` comments on the way, so a commented explanation block runs as the commands it describes and nothing else.
 

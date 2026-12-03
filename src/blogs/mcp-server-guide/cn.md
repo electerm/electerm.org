@@ -17,7 +17,7 @@ Electerm 的 AI 侧边栏已经能 *聊* 命令，而 **MCP Server 组件** 更�
 ## 1. 你能得到什么
 
 - 本地 HTTP 入口，默认 `http://127.0.0.1:30837/mcp`，讲 MCP Streamable HTTP（JSON-RPC 2.0 + SSE，支持 `2025-11-25` / `2025-06-18` / `2024-11-05`）。
-- **35+ 工具**，按组开关：终端控制、直接开标签页、书签、书签分组、SFTP + trzsz/rzsz 传输、设置（默认关闭，需手动启用）。
+- **35+ 工具**，按组开关：终端控制、直接开标签页、书签、书签分组、快捷命令、连接历史、SFTP + trzsz/rzsz 传输、设置（默认关闭，需手动启用）。
 - 真正的 **exec 通道**：`execute_electerm_command` 直接返回 `{ stdout, stderr, exitCode, durationMs, timedOut, truncated, mode }`，日常命令不再需要解析终端滚动区。
 - **长任务支持**（MCP Tasks 扩展）：`wait=false` → 用 `tasks/get` 轮询、用 `tasks/cancel` 终止。
 - 为终端而生的 **安全模型**：默认只绑本地回环、可选 Bearer API Key、默认拒绝跨域、命令黑白名单、危险 tab 字段先剥离再送渲染进程。
@@ -64,6 +64,28 @@ curl -N -X POST http://127.0.0.1:30837/mcp \
 }
 ```
 
+### 或者用命令行启动
+
+桌面版可以完全跳过 Widgets 面板，在启动时直接开启 MCP（仅对本次启动生效）：
+
+```bash
+electerm --mcp
+electerm --mcp --mcp-config-file ./mcp.json
+```
+
+`--mcp-config-file`（需配合 `--mcp`）从 JSON 文件读取组件选项，未填的字段用组件默认值：
+
+```json
+{
+  "port": 30937,
+  "apiKey": "<你的随机密钥>",
+  "enableBookmarks": false,
+  "enableSftp": false
+}
+```
+
+几个细节：单实例模式下先退出正在运行的 electerm；命令行启动只接受回环地址；已启用的 MCP **自动运行（Auto Run）**配置优先于命令行文件；多实例模式会跳过命令行启动。不填 `apiKey` 则复用组件已保存的密钥（首次使用会自动生成）——配置文件请设为仅自己可读（`chmod 600`）。这是接入无人值守智能体的干净姿势：密钥已知、端口已知、一条命令。完整参考：[Command line usage](https://github.com/electerm/electerm/wiki/Command-line-usage) · [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide)。
+
 ## 3. 原理（30 秒版）
 
 ```
@@ -108,6 +130,10 @@ SSH 标签页走专用 exec 通道，有真实退出码；其他标签页降级�
 
 `list_electerm_bookmarks`（支持服务端 `bookmarkKeyword` 过滤）、`get_electerm_bookmark`、`add_electerm_bookmark_ssh/telnet/serial/local`、`edit_electerm_bookmark`、`delete_electerm_bookmark`、`open_electerm_bookmark`，以及 `list/add_electerm_bookmark_group`。“把资产清单导入成书签”正好用它。
 
+### 快捷命令与历史
+
+`list_electerm_quick_commands`、`add_electerm_quick_command`（单条命令或带延迟的多步命令，可加标签）、`run_electerm_quick_command`、`delete_electerm_quick_command`——让助手帮你建立并运行保存好的命令片段。`list_electerm_history` / `clear_electerm_history` 暴露连接历史。
+
 ### SFTP 与文件传输
 
 `electerm_sftp_list`、`electerm_sftp_stat`、`electerm_sftp_read_file`、`electerm_sftp_del_file_or_folder`、`electerm_sftp_upload`、`electerm_sftp_download`，以及 `electerm_sftp_transfer_list/history` 和 `electerm_zmodem_upload/download`（trzsz 的 `trz/tsz` 或 rzsz 的 `rz/sz`，远端必须装好对应协议）。
@@ -148,6 +174,6 @@ SSH 标签页走专用 exec 通道，有真实退出码；其他标签页降级�
 
 ## 下一步
 
-- 手册：[MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide) · [AI 模型配置指南](https://github.com/electerm/electerm/wiki/AI-model-config-guide)
+- 手册：[MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide) · [Command line usage](https://github.com/electerm/electerm/wiki/Command-line-usage) · [AI 模型配置指南](https://github.com/electerm/electerm/wiki/AI-model-config-guide)
 - 本站：[Electerm AI 功能全览](/blogs/ai-features-guide/) · [SSH 全攻略](/blogs/ssh-features-guide/) · [Electerm 介绍](/blogs/electerm-introduction/)
 - 源码：`src/app/widgets/widget-mcp-server.js`、`src/app/mcp/server/{mcp,streamableHttp,tasks}.js`、`src/client/store/mcp-handler.js`——欢迎提 PR 与新工具想法。

@@ -17,7 +17,7 @@ Full reference: [MCP Widget Usage Guide](https://github.com/electerm/electerm/wi
 ## 1. What you get
 
 - A local HTTP endpoint, default `http://127.0.0.1:30837/mcp`, speaking MCP Streamable HTTP (JSON-RPC 2.0 + SSE, protocol versions `2025-11-25`, `2025-06-18`, `2024-11-05`).
-- **35+ tools**, grouped and toggleable: terminal control, direct tab opening, bookmarks, bookmark groups, SFTP + trzsz/rzsz transfer, settings (opt-in).
+- **35+ tools**, grouped and toggleable: terminal control, direct tab opening, bookmarks, bookmark groups, quick commands, connection history, SFTP + trzsz/rzsz transfer, settings (opt-in).
 - A real **exec channel**: `execute_electerm_command` returns `{ stdout, stderr, exitCode, durationMs, timedOut, truncated, mode }` — no terminal-buffer scraping for everyday commands.
 - **Long-task support** via the MCP Tasks extension (`wait=false` → poll with `tasks/get`, stop with `tasks/cancel`).
 - A **safety model** built for terminals: localhost bind, optional Bearer API key, locked-down CORS, command blacklist/whitelist, dangerous tab props stripped before they reach the renderer.
@@ -64,6 +64,28 @@ Point any Streamable-HTTP-capable MCP client at the same URL. Example client con
 }
 ```
 
+### Or start it from the command line
+
+On the desktop app you can skip the Widgets panel entirely and enable MCP for a single launch:
+
+```bash
+electerm --mcp
+electerm --mcp --mcp-config-file ./mcp.json
+```
+
+`--mcp-config-file` (requires `--mcp`) reads widget options from a JSON file; omitted fields use widget defaults:
+
+```json
+{
+  "port": 30937,
+  "apiKey": "<your random key>",
+  "enableBookmarks": false,
+  "enableSftp": false
+}
+```
+
+Details worth knowing: quit any running instance first (single-instance mode), CLI startup only accepts loopback addresses, an enabled MCP **Auto Run** entry takes precedence over the CLI file, and multi-instance mode skips CLI startup. Omitting `apiKey` reuses the widget's saved key (generating one on first use) — keep the file private (`chmod 600`). This is the clean way to wire up an unattended agent: known key, known port, one command. Full reference: [Command line usage](https://github.com/electerm/electerm/wiki/Command-line-usage) · [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide).
+
 ## 3. How it works (30-second architecture)
 
 ```
@@ -108,6 +130,10 @@ On SSH tabs it uses a dedicated exec channel with real exit codes; elsewhere it 
 
 `list_electerm_bookmarks` (supports server-side `bookmarkKeyword` filtering), `get_electerm_bookmark`, `add_electerm_bookmark_ssh/telnet/serial/local`, `edit_electerm_bookmark`, `delete_electerm_bookmark`, `open_electerm_bookmark`, plus `list/add_electerm_bookmark_group`. Ideal for "import my inventory as bookmarks" automation.
 
+### Quick commands and history
+
+`list_electerm_quick_commands`, `add_electerm_quick_command` (single command or multiple steps with delays, plus labels), `run_electerm_quick_command`, `delete_electerm_quick_command` — let an assistant build and run your saved command snippets. `list_electerm_history` / `clear_electerm_history` expose the connection history.
+
 ### SFTP and file transfer
 
 `electerm_sftp_list`, `electerm_sftp_stat`, `electerm_sftp_read_file`, `electerm_sftp_del_file_or_folder`, `electerm_sftp_upload`, `electerm_sftp_download`, plus `electerm_sftp_transfer_list/history` and `electerm_zmodem_upload/download` (trzsz `trz/tsz` or rzsz `rz/sz` — the remote side must have the chosen protocol installed).
@@ -148,6 +174,6 @@ Poll with `tasks/get`, cancel with `tasks/cancel` (kills the underlying backgrou
 
 ## Where next
 
-- Reference: [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide) · [AI Configuration Guide](https://github.com/electerm/electerm/wiki/AI-model-config-guide)
+- Reference: [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide) · [Command line usage](https://github.com/electerm/electerm/wiki/Command-line-usage) · [AI Configuration Guide](https://github.com/electerm/electerm/wiki/AI-model-config-guide)
 - On this site: [AI Features in Electerm](/blogs/ai-features-guide/) · [SSH in Electerm](/blogs/ssh-features-guide/) · [Introducing Electerm](/blogs/electerm-introduction/)
 - Source: `src/app/widgets/widget-mcp-server.js`, `src/app/mcp/server/{mcp,streamableHttp,tasks}.js`, `src/client/store/mcp-handler.js` — PRs and tool ideas welcome.

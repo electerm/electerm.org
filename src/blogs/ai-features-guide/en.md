@@ -1,6 +1,6 @@
 ---
 title: AI Features in Electerm - Command Help, Smart Bookmarks, Themes and Agent Mode
-description: Tour electerm's AI integration — any OpenAI-compatible model, free ai.electerm.org API, AI command suggestions, explain-selection, AI-generated bookmarks, AI themes, and agent mode that runs tasks in the terminal.
+description: Tour electerm's AI integration — any OpenAI-compatible model, multiple saved configs, free ai.electerm.org API, AI command suggestions, image attachments, explain-selection, AI-generated bookmarks, AI themes, and agent mode with manual/auto approval that runs tasks in the terminal.
 date: 2026-09-01
 tags: [ai, llm, agent-mode, bookmarks, themes, productivity]
 videos: [electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-theme-settings-and-editing, electerm-quick-commands]
@@ -27,7 +27,7 @@ Electerm speaks three LLM wire formats, so almost every provider works:
 - OpenAI **Responses** (`/responses`)
 - Anthropic **Messages** (`/messages`)
 
-Built-in **presets** fill URL/model for OpenAI, DeepSeek, OpenRouter, Gemini (OpenAI-compat endpoint), Groq, Together, Mistral, xAI/Grok, Perplexity, Moonshot/Kimi, SiliconFlow, AtlasCloud and more. You only add the API key. Advanced knobs: custom auth header (`Authorization: Bearer` / `x-api-key` / ...), system role, response language, proxy (`socks5://...`), config history (last 20), test-connection button, local suggestion cache.
+Built-in **presets** fill URL/model for OpenAI, DeepSeek, OpenRouter, Gemini (OpenAI-compat endpoint), Groq, Together, Mistral, xAI/Grok, Perplexity, Moonshot/Kimi, SiliconFlow, AtlasCloud and more. You only add the API key. Advanced knobs: custom auth header (`Authorization: Bearer` / `x-api-key` / ...), system role, response language, proxy (`socks5://...`), test-connection button, local suggestion cache. Keep **multiple saved configurations** — apply, duplicate or delete them in Settings → AI configs, and switch the active one straight from the chat header (older versions' 20-entry config history is migrated into saved configs on upgrade).
 
 **Free option**: [ai.electerm.org](https://ai.electerm.org) gives electerm users a free API (`https://ai.electerm.org/api/ai` + `/chat/completions`). Sign in with GitHub → copy key → paste into electerm AI settings → Save → open the side panel. It is run by the electerm developer on a free-tier account, so heavy use may hit limits — then plug your own key from Mistral/OpenRouter/etc. ([free-llm list](https://github.com/cheahjs/free-llm-api-resources)).
 
@@ -43,6 +43,8 @@ The daily driver:
 - **Script writing**: multi-line bash/python snippets with markdown formatting, honoring your configured system role ("terminal expert, brief explanations, markdown").
 
 Suggestions are cached locally to save API calls. Set response **language** once and every answer follows it.
+
+The chat also takes **attachments**: drag-and-drop or use the attach button for images (PNG/JPEG/WebP/GIF, up to 5 MB per message — great for "what does this error screenshot mean") and text files (up to 100 KB per message). If a request fails, the message offers **Retry with selected model** (switch config/model first, then retry), **Switch to Agent to retry**, and **Retry without earlier images** for models that choke on image context.
 
 ## 3. AI-driven bookmark creation
 
@@ -66,7 +68,15 @@ Video: [Electerm Theme Settings and Editing](/videos/electerm-theme-settings-and
 
 ## 5. Agent mode: AI that runs tasks in the terminal
 
-Chat answers text; **agent mode acts**. Give a goal ("upgrade node 18→20 on staging-web-02, run tests, roll back on failure"), and the agent plans shell steps, runs them in the terminal, reads output, and continues — with your approval gates. Combined with electerm's batch execution, one goal can fan out across many hosts. Start with read-only recon tasks, then graduate to mutating runs once you trust the loop.
+Chat answers text; **agent mode acts**. Give a goal ("upgrade node 18→20 on staging-web-02, run tests, roll back on failure"), and the agent plans shell steps, runs them in the terminal, reads output, and continues. Combined with electerm's batch execution, one goal can fan out across many hosts.
+
+You stay in control via the **approval-mode selector**:
+
+- **Manual approval** (default): every acting tool call opens a permission dialog showing the tool, target tab/host and exact command, with credentials redacted. Approve once, **always allow that exact command** (allowlist, up to 200 entries), or cancel the run.
+- **Auto approval**: acting tools run without asking — for sessions and tasks you trust.
+- Read-only work (listing tabs/bookmarks/settings, reading output, browsing SFTP) never asks, in either mode.
+
+Beyond commands, the agent can **create themes, quick commands and bookmarks** for your review (created quick commands are never auto-run), and **discover and update app settings** — it lists the editable settings catalog and changes validated fields like theme, fonts, terminal behavior or shortcuts, one at a time. Approval mode and the allowlist are stored on this device only. Start with read-only recon tasks, then graduate to mutating runs once you trust the loop.
 
 ## 6. AI assistant + MCP widgets
 

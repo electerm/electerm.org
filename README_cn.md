@@ -32,8 +32,8 @@ electerm 是一款开源的终端 / SSH / SFTP / FTP / Telnet / 串口 / RDP / V
 - 终端背景图、透明窗口
 - 快捷命令、UI / 终端主题
 - 书签 / 主题 / 快捷命令可同步至 GitHub / Gitee 私密 Gist、WebDAV、自定义服务器或 electerm 云
-- 集成 AI 助手，辅助命令建议、脚本编写、解释选中内容、创建书签与主题
-- 支持 MCP（Model Context Protocol）组件，便于 AI 助手与外部工具集成
+- 集成 AI 助手，辅助命令建议、脚本编写、解释选中内容、图片附件、多套已保存配置、创建书签与主题；Agent 模式支持手动 / 自动审批，可执行任务、创建主题 / 快捷命令 / 书签并修改应用设置
+- 支持 MCP（Model Context Protocol）组件，便于 AI 助手与外部工具集成，可在界面中启动或用 `--mcp` / `--mcp-config-file` 参数随启动开启
 - 支持深链（deep link），如 `ssh://user@host:22`、`telnet://192.168.2.31:34554`
 - 支持命令行调用
 
