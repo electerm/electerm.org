@@ -111,6 +111,16 @@ const tiers = [
     tier: 3,
     sponsors: [
       {
+        name: 'Morse',
+        url: 'https://trymorse.ai/inference?src=aff-electerm',
+        logo: {
+          src: 'https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/trymorse.png',
+          w: 180,
+          h: 52
+        },
+        ink: { x: 0, y: 0, w: 180, h: 52 }
+      },
+      {
         name: 'Infistar',
         url: 'https://www.infistar.cc/register?aff=4R4JT29X&ref_source=link',
         logo: {
