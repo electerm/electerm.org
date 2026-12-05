@@ -244,7 +244,7 @@ html(lang=langCode data-theme='dark')
         margin: 0 auto 40px;
       }
       @media (min-width: 640px) {
-        .tiers-grid { grid-template-columns: repeat(3, 1fr); }
+        .tiers-grid { grid-template-columns: repeat(2, 1fr); }
       }
       .tier-card {
         display: flex;
@@ -402,17 +402,21 @@ html(lang=langCode data-theme='dark')
           p #{lang.lang.sponsorTiersSubtitle}
         .tiers-grid
           a.tier-card(href='https://github.com/sponsors/electerm', target='_blank', rel='noreferrer')
+            .tier-icon 💛
+            h3.tier-badge.tier-badge-small #{lang.lang.sponsorTierBadgeTitle}
+            p #{lang.lang.sponsorTierBadgeDesc}
+          a.tier-card(href='https://github.com/sponsors/electerm', target='_blank', rel='noreferrer')
             .tier-icon 🌱
-            .tier-badge.tier-badge-small #{lang.lang.sponsorTierSmallTitle}
-            h3 #{lang.lang.sponsorTierSmallDesc}
+            h3.tier-badge.tier-badge-small #{lang.lang.sponsorTierSmallTitle}
+            p #{lang.lang.sponsorTierSmallDesc}
           a.tier-card.featured(href='https://github.com/sponsors/electerm', target='_blank', rel='noreferrer')
             .tier-icon 🚀
-            .tier-badge.tier-badge-medium #{lang.lang.sponsorTierMediumTitle}
-            h3 #{lang.lang.sponsorTierMediumDesc}
+            h3.tier-badge.tier-badge-medium #{lang.lang.sponsorTierMediumTitle}
+            p #{lang.lang.sponsorTierMediumDesc}
           a.tier-card(href='https://github.com/sponsors/electerm', target='_blank', rel='noreferrer')
             .tier-icon 👑
-            .tier-badge.tier-badge-large #{lang.lang.sponsorTierLargeTitle}
-            h3 #{lang.lang.sponsorTierLargeDesc}
+            h3.tier-badge.tier-badge-large #{lang.lang.sponsorTierLargeTitle}
+            p #{lang.lang.sponsorTierLargeDesc}
         .tiers-cta
           a(href='https://github.com/sponsors/electerm', target='_blank', rel='noreferrer') #{lang.lang.sponsorBecomeSponsor}
     include ./parts/sponsors
