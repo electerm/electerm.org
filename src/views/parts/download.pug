@@ -172,6 +172,7 @@ section.downloads#downloads
               +dlCard(obj)
 
       +altInstall([
+        { name: 'Fedora (Copr)', cmd: `sudo dnf copr enable zxdong262/electerm\nsudo dnf install electerm`, url: 'https://copr.fedorainfracloud.org/coprs/zxdong262/electerm/' },
         { name: 'Snap Store', cmd: 'sudo snap install electerm --classic', url: 'https://snapcraft.io/electerm' },
         { name: 'Flatpak', cmd: `flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo\nflatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo\nflatpak install flatpark org.electerm.Electerm`, url: 'https://flatpark.org/apps/org.electerm.Electerm/', urlText: 'flatpark.org' },
         { key: 'downloadRepoApt', name: 'APT repository', cmd: `curl -fsSL https://repos.electerm.org/deb/public.key | sudo gpg --dearmor -o /usr/share/keyrings/electerm.gpg\necho "deb [arch=amd64 signed-by=/usr/share/keyrings/electerm.gpg] https://repos.electerm.org/deb stable main" | sudo tee /etc/apt/sources.list.d/electerm.list\nsudo apt update\nsudo apt install -y electerm`, url: 'https://repos.electerm.org/deb' },
