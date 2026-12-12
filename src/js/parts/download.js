@@ -125,11 +125,11 @@ function firstPresentTab () {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  // Start on the visitor's OS, but fall back to the first available tab if
-  // this page (e.g. an older release) doesn't ship that OS.
+  const requested = new URLSearchParams(window.location.search).get('platform')
+  const platforms = Array.from(document.querySelectorAll('.download-panel'), panel => panel.dataset.tab)
   const detected = detectOS()
-  const detectedPanel = document.querySelector('.download-panel[data-tab="' + detected + '"]')
-  switchTab(detectedPanel ? detected : firstPresentTab())
+  const initialTab = [requested, detected].find(platform => platforms.includes(platform))
+  switchTab(initialTab || firstPresentTab())
   document.querySelectorAll('.download-tab-btn').forEach(function (b) {
     b.addEventListener('click', function () { switchTab(this.getAttribute('data-tab')) })
   })
