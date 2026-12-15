@@ -30,7 +30,7 @@ electerm 会三种 LLM 通信格式，几乎所有服务商开箱即用：
 
 内置**预设**一键填好 OpenAI、DeepSeek、OpenRouter、Gemini（OpenAI 兼容端点）、Groq、Together、Mistral、xAI/Grok、Perplexity、Moonshot/Kimi、SiliconFlow、AtlasCloud 等的 URL/模型，你只填 API key。高级项：自定义认证头（`Authorization: Bearer` / `x-api-key` / …）、system role、回答语言、代理（`socks5://…`）、测试连接、本地建议缓存。支持**保存多套配置**——在 设置 → AI 配置 里应用、复制或删除，也能直接在聊天面板顶部切换当前配置（旧版最多 20 条的配置历史会在升级时迁移为已保存配置）。
 
-**免费选择**：[ai.electerm.org](https://ai.electerm.org) 给 electerm 用户提供免费 API（`https://ai.electerm.org/api/ai` + `/chat/completions`）。GitHub 登录 → 复制 key → 粘进 electerm AI 设置 → 保存 → 打开侧栏即用。这是开发者用免费额度自费维护的，用量大了可能限流——那就去 Mistral/OpenRouter 等注册自己的免费 key（[free-llm 列表](https://github.com/cheahjs/free-llm-api-resources)）。
+**免费选择**：[ai.electerm.org](https://ai.electerm.org) 给 electerm 用户提供免费 API（`https://ai.electerm.org/api/ai` + `/chat/completions`）。GitHub 登录 → 复制 key → 粘进 electerm AI 设置 → 保存 → 打开侧栏即用。这是开发者用免费额度自费维护的，用量大了可能限流——那就去 Mistral/OpenRouter 等注册自己的免费 key（[free-llm 列表](https://github.com/mnfst/awesome-free-llm-apis)）。
 
 完整字段说明：[AI Configuration Guide](https://github.com/electerm/electerm/wiki/AI-model-config-guide)。
 

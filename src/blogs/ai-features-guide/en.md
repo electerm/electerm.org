@@ -30,7 +30,7 @@ Electerm speaks three LLM wire formats, so almost every provider works:
 
 Built-in **presets** fill URL/model for OpenAI, DeepSeek, OpenRouter, Gemini (OpenAI-compat endpoint), Groq, Together, Mistral, xAI/Grok, Perplexity, Moonshot/Kimi, SiliconFlow, AtlasCloud and more. You only add the API key. Advanced knobs: custom auth header (`Authorization: Bearer` / `x-api-key` / ...), system role, response language, proxy (`socks5://...`), test-connection button, local suggestion cache. Keep **multiple saved configurations** — apply, duplicate or delete them in Settings → AI configs, and switch the active one straight from the chat header (older versions' 20-entry config history is migrated into saved configs on upgrade).
 
-**Free option**: [ai.electerm.org](https://ai.electerm.org) gives electerm users a free API (`https://ai.electerm.org/api/ai` + `/chat/completions`). Sign in with GitHub → copy key → paste into electerm AI settings → Save → open the side panel. It is run by the electerm developer on a free-tier account, so heavy use may hit limits — then plug your own key from Mistral/OpenRouter/etc. ([free-llm list](https://github.com/cheahjs/free-llm-api-resources)).
+**Free option**: [ai.electerm.org](https://ai.electerm.org) gives electerm users a free API (`https://ai.electerm.org/api/ai` + `/chat/completions`). Sign in with GitHub → copy key → paste into electerm AI settings → Save → open the side panel. It is run by the electerm developer on a free-tier account, so heavy use may hit limits — then plug your own key from Mistral/OpenRouter/etc. ([free-llm list](https://github.com/mnfst/awesome-free-llm-apis)).
 
 Full field reference: [AI Configuration Guide](https://github.com/electerm/electerm/wiki/AI-model-config-guide).
 
