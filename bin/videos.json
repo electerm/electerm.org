@@ -1087,6 +1087,30 @@
       },
       "videoSlug": "electerm-bookmark-and-category-icons",
       "titleEn": "Electerm Bookmark and Category Icons"
+    },
+    {
+      "aid": 117789243278823,
+      "bvid": "BV1gmUPzqEug",
+      "title": "在 electerm 里使用 AI",
+      "description": "当终端接入 DeepSeek，会发生什么？🐳\n今天由可爱的大肥鱼带大家体验 Electerm 的 AI 功能，从零开始配置 AI，到让 Agent 直接操作终端，全程实机演示！\n✨ 本期内容\n使用 SiliconFlow 预设接入 DeepSeek\n刷新模型列表、保存配置、测试连接\n一句话生成 SSH 书签\n用自然语言创建多步骤快速命令\nAI 生成专属终端主题\nAsk 模式智能问答\nAgent 模式实战，体验 6 种工具调用\n手动审批命令、查看工具执行过程\n以前需要手动填写的配置，现在告诉 AI 你的需求就可以了！\n\n本视频由 astro 6.3 生成",
+      "link": "https://www.bilibili.com/video/BV1gmUPzqEug",
+      "cover": "https://i1.hdslb.com/bfs/archive/e70f4b9d987ab531358c2050d03e76a2c1fcc913.jpg",
+      "author": "zxdong262",
+      "authorMid": 14001525,
+      "duration": 160,
+      "pubdate": 1797321493,
+      "publishDate": "2026-12-15T07:58:13.000Z",
+      "stats": {
+        "view": 8,
+        "danmaku": 0,
+        "reply": 0,
+        "favorite": 0,
+        "coin": 0,
+        "share": 1,
+        "like": 0
+      },
+      "videoSlug": "electerm-using-ai",
+      "titleEn": "Using AI in Electerm"
     }
   ]
 }

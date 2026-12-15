@@ -3,12 +3,13 @@ title: Electerm AI 功能 — 命令辅助、智能书签、主题与 Agent 模�
 description: 逛一遍 electerm 的 AI 集成——任意 OpenAI 兼容模型、多套已保存配置、免费 ai.electerm.org 接口、AI 命令建议、图片附件、选中解释、AI 生成书签、AI 主题，以及支持手动/自动审批、在终端里直接干活的 agent 模式。
 date: 2026-09-01
 tags: [ai, 大模型, agent模式, 书签, 主题, 提效]
-videos: [electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-theme-settings-and-editing, electerm-quick-commands]
+videos: [electerm-using-ai, electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-theme-settings-and-editing, electerm-quick-commands]
+featureVideo: electerm-using-ai
 ---
 
 # Electerm AI 功能
 
-Electerm 把 AI 当终端搭子，而不是侧边栏挂个聊天框。配一次**任意** LLM 接口，就能在 AI 聊天侧栏里做命令辅助、书签生成、主题设计，乃至自主多步任务——全程不离开你的会话。
+上方的 2 分 40 秒演示从配置 AI 开始。选用 SiliconFlow 预设接入 DeepSeek，再用自然语言创建 SSH 书签、多步骤快速命令和终端主题。最后，看看如何在 **Ask** 模式下提问，切换到 **Agent** 模式后逐条审批终端命令。
 
 基础文档：[AI Configuration Guide](https://github.com/electerm/electerm/wiki/AI-model-config-guide)、[Create Bookmark by AI](https://github.com/electerm/electerm/wiki/Create-bookmark-by-AI)、[任意 LLM 对话可用的 system prompt](https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data)、[MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide)。
 

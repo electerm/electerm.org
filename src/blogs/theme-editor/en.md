@@ -3,7 +3,7 @@ title: 'Electerm Theme Editor: Design a Theme, Watch It Repaint'
 description: theme.electerm.org is a free browser editor for electerm themes — 33 colours, a live preview running the real electerm, AI generation from a sentence, cloud save with GitHub sign-in, and a public board of community themes you can copy in one click.
 date: 2026-09-21
 tags: [theme, editor, colors, customization, ai, sharing]
-videos: [electerm-theme-settings-and-editing, electerm-usage-demo]
+videos: [electerm-theme-settings-and-editing, electerm-usage-demo, electerm-using-ai]
 bannerScript: banner.js
 ---
 

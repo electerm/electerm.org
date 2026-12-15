@@ -3,7 +3,7 @@ title: 'ai.electerm.org：electerm 里的免费 AI，不用自己买 key'
 description: ai.electerm.org 是给 electerm 用户准备的免费 AI 服务——用 GitHub 登录拿一个 key 填进桌面版，或者干脆在 electerm online 里直接用，完全不需要 key。还有那套在免费额度用完时自动顶上的共享 key 池。
 date: 2026-09-20
 tags: [ai, 免费, api key, 大模型, agent 模式, 云端]
-videos: [electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-usage-demo, electerm-theme-settings-and-editing]
+videos: [electerm-using-ai, electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-usage-demo, electerm-theme-settings-and-editing]
 bannerScript: banner.js
 ---
 
@@ -78,6 +78,8 @@ AI 面板就停靠在你的会话旁边，而这个免费接口给的是完整�
 - **用一句话创建书签。** 书签有大约四十个字段。与其填表，不如把那台机器描述一遍。视频：[Electerm 使用 AI 创建书签](/videos/electerm-use-ai-to-create-bookmarks/)。
 - **起草主题。** 描述一个配色感觉，让模型产出主题 JSON，再在可视化编辑器里微调。视频：[Electerm 主题设置和编辑](/videos/electerm-theme-settings-and-editing/)。
 - **Agent 模式。** 把面板从 **Ask** 切到 **Agent**，它会规划 shell 步骤、执行、读输出、继续往下做——**手动审批或自动审批**由你选。它还能创建主题、快捷命令和书签，并发现和修改应用设置。
+
+想看看如何从 **Ask** 切换到 **Agent**，再手动审批命令？[在 electerm 里使用 AI](/videos/electerm-using-ai/) 演示了整个流程。视频里用的是 SiliconFlow 提供的 DeepSeek，使用 ai.electerm.org 时可以跳过开头的模型配置。
 
 回答是 markdown 格式，代码块上带两个动作：**复制**，和**在终端里运行**。第二个才是 AI 面板真正有用的原因——命令直接进当前会话，而不只是给你看。它顺手会剥掉空行和 `#` 注释，所以一段带注释解释的命令块，执行的正好是它描述的那些命令，不多不少。
 

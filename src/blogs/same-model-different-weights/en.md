@@ -3,6 +3,7 @@ title: 'Same model name, different weights: when a cheap API relay breaks electe
 description: The model id in an OpenAI-compatible request is a string you send, not a promise about the weights that answer it. electerm’s agent ships 26 tool schemas and needs tool_calls back; a relay can answer chat perfectly and fail every agent turn. A real case, the three failure shapes, a 40-line probe you can run, and what the result does and does not prove.
 date: 2026-11-12
 tags: [ai, llm, agent, api, tool-calling]
+videos: [electerm-using-ai]
 bannerScript: banner.js
 ---
 

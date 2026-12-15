@@ -3,6 +3,7 @@ title: '同一个模型名，未必是同一套权重：便宜中转为什么跑
 description: OpenAI 兼容请求里的 model 字段只是你发出去的一串字符，不是对方权重的承诺。electerm 的 agent 每次请求都带 26 个工具 schema，必须拿回 tool_calls 才能继续；一个中转可以聊天聊得毫无破绽，却每一步 agent 都失败。本文给出真实案例、三种失败形态、四十行可直接跑的探测脚本，以及结果能证明什么、不能证明什么。
 date: 2026-11-12
 tags: [ai, llm, agent, api, tool-calling]
+videos: [electerm-using-ai]
 bannerScript: banner.js
 ---
 

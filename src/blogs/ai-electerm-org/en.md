@@ -3,7 +3,7 @@ title: 'ai.electerm.org: Free AI in Electerm, No Key to Buy'
 description: ai.electerm.org is a free AI service for electerm users — sign in with GitHub for a key you paste into electerm desktop, or use the AI panel in electerm online with no key at all. Plus the shared key pool that keeps it alive when the free tokens run out.
 date: 2026-09-20
 tags: [ai, free, api-key, llm, agent-mode, cloud]
-videos: [electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-usage-demo, electerm-theme-settings-and-editing]
+videos: [electerm-using-ai, electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-usage-demo, electerm-theme-settings-and-editing]
 bannerScript: banner.js
 ---
 
@@ -78,6 +78,8 @@ The AI panel is docked next to your sessions, and the free endpoint gives you th
 - **Create bookmarks from a description.** Bookmarks have about forty fields. Describe the machine instead of filling in the form. Video: [Electerm Use AI to Create Bookmarks](/videos/electerm-use-ai-to-create-bookmarks/).
 - **Draft a theme.** Describe a palette and let the model produce the theme JSON, then fine-tune it in the visual editor. Video: [Electerm Theme Settings and Editing](/videos/electerm-theme-settings-and-editing/).
 - **Agent mode.** Switch the panel from **Ask** to **Agent** and it plans shell steps, runs them, reads the output, and continues — with **manual or auto approval**, your choice. It can also create themes, quick commands and bookmarks, and discover and update app settings.
+
+Watch [Using AI in Electerm](/videos/electerm-using-ai/) to see how to switch from **Ask** to **Agent** and approve commands by hand. The demo uses DeepSeek through SiliconFlow, so you can skip the initial model setup if you already use ai.electerm.org.
 
 Answers come back as markdown, and code blocks carry two actions: **copy**, and **run in terminal**. That second one is the reason the AI panel is useful rather than decorative — the command goes straight into the active session. It strips blank lines and `#` comments on the way, so a commented explanation block runs as the commands it describes and nothing else.
 

@@ -3,6 +3,7 @@ title: 'Quick Commands: One Button, Four Steps'
 description: A quick command is no longer one line of text — it is a list of steps that can type, press keys, wait for the shell to answer, and ask you for a password. How the four step types behave, how recording writes them for you, and what the labels, groups and run chip actually mean.
 date: 2026-10-21
 tags: [quick-command, automation, terminal, ssh, productivity, recording]
+videos: [electerm-using-ai]
 bannerScript: banner.js
 ---
 

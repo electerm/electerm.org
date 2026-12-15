@@ -3,7 +3,7 @@ title: Electerm 介绍 — 免费开源的终端与 SSH 客户端
 description: Electerm 是免费开源的终端、SSH、SFTP 与远程桌面客户端，支持 Linux、macOS、Windows、Android、鸿蒙与 iOS。本文带你浏览它的核心功能。
 date: 2026-01-15
 tags: [介绍, 功能, ssh, sftp, 终端]
-videos: [electerm-usage-demo, electerm-terminal-and-sftp-split-view, electerm-session-layout, electerm-batch-operations, electerm-quick-commands, electerm-workspace]
+videos: [electerm-usage-demo, electerm-terminal-and-sftp-split-view, electerm-session-layout, electerm-batch-operations, electerm-quick-commands, electerm-workspace, electerm-using-ai]
 ---
 
 # Electerm 介绍

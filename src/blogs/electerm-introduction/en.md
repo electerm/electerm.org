@@ -3,7 +3,7 @@ title: Introducing Electerm - Free Open-Source Terminal and SSH Client
 description: Electerm is a free, open-source terminal, SSH, SFTP and remote-desktop client for Linux, macOS, Windows, Android, HarmonyOS and iOS. This guide tours its key features.
 date: 2026-01-15
 tags: [introduction, features, ssh, sftp, terminal]
-videos: [electerm-usage-demo, electerm-terminal-and-sftp-split-view, electerm-session-layout, electerm-batch-operations, electerm-quick-commands, electerm-workspace]
+videos: [electerm-usage-demo, electerm-terminal-and-sftp-split-view, electerm-session-layout, electerm-batch-operations, electerm-quick-commands, electerm-workspace, electerm-using-ai]
 ---
 
 # Introducing Electerm

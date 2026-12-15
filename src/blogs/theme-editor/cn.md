@@ -3,7 +3,7 @@ title: 'electerm 主题编辑器：设计一个主题，实时看它变色'
 description: theme.electerm.org 是免费的 electerm 主题在线编辑器——33 个颜色、跑着真实 electerm 的实时预览、一句话生成配色的 AI、GitHub 登录云端保存，以及一个一键复制即可用的社区主题广场。
 date: 2026-09-21
 tags: [主题, 编辑器, 配色, 自定义, ai, 分享]
-videos: [electerm-theme-settings-and-editing, electerm-usage-demo]
+videos: [electerm-theme-settings-and-editing, electerm-usage-demo, electerm-using-ai]
 bannerScript: banner.js
 ---
 

@@ -3,12 +3,13 @@ title: AI Features in Electerm - Command Help, Smart Bookmarks, Themes and Agent
 description: Tour electerm's AI integration — any OpenAI-compatible model, multiple saved configs, free ai.electerm.org API, AI command suggestions, image attachments, explain-selection, AI-generated bookmarks, AI themes, and agent mode with manual/auto approval that runs tasks in the terminal.
 date: 2026-09-01
 tags: [ai, llm, agent-mode, bookmarks, themes, productivity]
-videos: [electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-theme-settings-and-editing, electerm-quick-commands]
+videos: [electerm-using-ai, electerm-ai-command-generation, electerm-use-ai-to-create-bookmarks, electerm-theme-settings-and-editing, electerm-quick-commands]
+featureVideo: electerm-using-ai
 ---
 
 # AI Features in Electerm
 
-Electerm treats AI as a terminal coworker, not a chatbot bolted on the side. Configure **any** LLM API once, then use it for command help, bookmark generation, theme design, and autonomous multi-step tasks — all from the AI chat side panel, without leaving your sessions.
+The demo above starts with the SiliconFlow preset and shows how to connect DeepSeek to Electerm. In 2 minutes and 40 seconds, you’ll see how to create an SSH bookmark, a multi-step quick command and a terminal theme from plain language. You’ll also see how to ask questions in **Ask** mode and review commands before they run in **Agent** mode.
 
 Base docs: [AI Configuration Guide](https://github.com/electerm/electerm/wiki/AI-model-config-guide), [Create Bookmark by AI](https://github.com/electerm/electerm/wiki/Create-bookmark-by-AI), [system prompt for any LLM chat](https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data), [MCP Widget Usage Guide](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide).
 
