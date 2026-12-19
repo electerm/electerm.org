@@ -67,7 +67,9 @@ Besides the mainstream Windows / macOS / Linux / Android platforms, electerm als
 - Linux (snap): `sudo snap install electerm --classic`
 - Windows: Microsoft Store, winget (`winget install electerm.electerm`), or scoop
 - npm: `npm i -g electerm`
-- For installers of each platform and detailed steps, see the official site [https://electerm.org](https://electerm.org)
+- [Download installers for all platforms](https://electerm.org/#downloads)
+
+To link directly to a build, select the platform and architecture on the download page and copy the URL. Use `#platform` for a platform's default build or `#platform-architecture` for a specific one, such as [Android](https://electerm.org/#android), [Windows 7](https://electerm.org/#windows-win7), or [Linux ARM64 Legacy](https://electerm.org/#linux-arm64_legacy).
 
 ## License
 

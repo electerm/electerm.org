@@ -128,35 +128,53 @@ function fallbackCopy (text) {
   document.body.removeChild(ta)
 }
 
-function firstPresentTab () {
-  const b = document.querySelector('.download-tab-btn')
-  return b ? b.getAttribute('data-tab') : 'windows'
+function updateDownloadHash () {
+  const panel = document.querySelector('.download-panel.active')
+  const arch = panel.querySelector('.arch-btn.active')?.dataset.arch
+  const hash = '#' + panel.dataset.tab + (arch ? '-' + arch : '')
+  window.history.replaceState(window.history.state, '', hash)
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  const params = new URLSearchParams(window.location.search)
-  const requested = params.get('platform')
   const platforms = Array.from(document.querySelectorAll('.download-panel'), panel => panel.dataset.tab)
-  const detected = detectOS()
-  const initialTab = [requested, detected].find(platform => platforms.includes(platform))
-  selectDownload(initialTab || firstPresentTab(), params.get('arch'))
-  // The same links on About and in new tabs use the URL parameters above.
+  function openDownloadHash () {
+    const hash = window.location.hash.slice(1)
+    const platform = platforms.find(os => hash === os || hash.startsWith(os + '-'))
+    if (!platform) return false
+    selectDownload(platform, hash.slice(platform.length + 1))
+    document.querySelector('.download-tab-btn.active').focus({ preventScroll: true })
+    document.getElementById('downloads').scrollIntoView({ block: 'start' })
+    return true
+  }
+
+  if (!openDownloadHash()) {
+    // Keep supporting older ?platform=...&arch=...#downloads links.
+    const params = new URLSearchParams(window.location.search)
+    const initialTab = [params.get('platform'), detectOS()].find(os => platforms.includes(os))
+    selectDownload(initialTab || platforms[0], params.get('arch'))
+  }
+  window.addEventListener('hashchange', openDownloadHash)
   document.querySelectorAll('.hero .platforms a').forEach(function (link) {
     link.addEventListener('click', function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
       event.preventDefault()
-      const params = new URL(link.href).searchParams
-      selectDownload(params.get('platform'), params.get('arch'))
-      document.querySelector('.download-tab-btn.active').focus({ preventScroll: true })
-      document.getElementById('downloads').scrollIntoView({ block: 'start' })
+      if (link.hash !== window.location.hash) window.history.pushState(null, '', link.hash)
+      openDownloadHash()
     })
   })
   document.querySelectorAll('.download-tab-btn').forEach(function (b) {
-    b.addEventListener('click', function () { switchTab(this.getAttribute('data-tab')) })
+    b.addEventListener('click', function () {
+      if (!platforms.includes(this.dataset.tab)) return
+      switchTab(this.dataset.tab)
+      updateDownloadHash()
+    })
   })
   document.querySelectorAll('.arch-bar').forEach(function (bar) {
     bar.querySelectorAll('.arch-btn').forEach(function (b) {
-      b.addEventListener('click', function () { switchArch(this, this.getAttribute('data-arch')) })
+      b.addEventListener('click', function () {
+        switchArch(this, this.dataset.arch)
+        updateDownloadHash()
+      })
     })
   })
   document.querySelectorAll('.alt-copy').forEach(function (b) {

@@ -6,7 +6,7 @@ mixin platformIcon(name)
     use(href='/platforms.svg#' + name)
 
 mixin platformLink(label, os, arch, detail)
-  - const url = platformHome + '?platform=' + os + (arch ? '&arch=' + arch : '') + '#downloads'
+  - const url = platformHome + '#' + os + (arch ? '-' + arch : '')
   a(href=url title=detail aria-label=detail && label + ' — ' + detail)
     if block
       block

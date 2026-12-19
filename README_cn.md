@@ -67,7 +67,9 @@ electerm 是一款开源的终端 / SSH / SFTP / FTP / Telnet / 串口 / RDP / V
 - Linux（snap）：`sudo snap install electerm --classic`
 - Windows：Microsoft Store、winget（`winget install electerm.electerm`）、scoop
 - npm：`npm i -g electerm`
-- 各平台安装包与详细步骤见官网 [https://electerm.org](https://electerm.org)
+- [下载各平台安装包](https://electerm.org/zh-cn/#downloads)
+
+要分享特定版本的下载链接，请在下载区选择平台和架构，然后复制浏览器地址栏中的网址。使用 `#平台` 可打开该平台的默认版本，使用 `#平台-架构` 可指定版本，例如 [Android](https://electerm.org/zh-cn/#android)、[Windows 7](https://electerm.org/zh-cn/#windows-win7) 和 [Linux ARM64 兼容版](https://electerm.org/zh-cn/#linux-arm64_legacy)。
 
 ## 许可证
 

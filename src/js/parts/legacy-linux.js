@@ -19,9 +19,7 @@ if (links.length) {
   isArm64().then(arm64 => {
     if (!arm64) return
     for (const link of links) {
-      const url = new URL(link.href)
-      url.searchParams.set('arch', 'arm64_legacy')
-      link.href = url.href
+      link.hash = 'linux-arm64_legacy'
     }
   })
 }
