@@ -1,0 +1,45 @@
+- const platformSlug = langs.find(item => item.langCode === langCode).slug
+- const platformHome = platformSlug ? '/' + platformSlug + '/' : '/'
+
+mixin platformIcon(name)
+  svg(aria-hidden='true' width='32' height='32')
+    use(href='/platforms.svg#' + name)
+
+mixin platformLink(label, os, arch, detail)
+  - const url = platformHome + '?platform=' + os + (arch ? '&arch=' + arch : '') + '#downloads'
+  a(href=url title=detail aria-label=detail && label + ' — ' + detail)
+    if block
+      block
+    span= label
+
+mixin platforms()
+  - const t = lang.lang
+  nav.platforms(aria-label=t.downloadTitle)
+    .platform-brands
+      each label, os in { windows: 'Windows', mac: 'macOS', linux: 'Linux', android: 'Android', harmony: 'HarmonyOS', ios: 'iOS' }
+        +platformLink(label, os)
+          +platformIcon(os)
+    .platform-details
+      .platform-group
+        .platform-heading
+          +platformIcon('history')
+          span= t.olderSystems
+        .platform-links
+          +platformLink('Windows 7', 'windows', 'win7')
+          +platformLink('macOS 10.15+', 'mac')
+      .platform-group
+        .platform-heading
+          +platformIcon('layers')
+          span= t.linuxDistributions
+        .platform-links(data-arm64-legacy=assets.linux.arm64_legacy && assets.linux.arm64_legacy.items.length > 0)
+          +platformLink('Ubuntu 18.04', 'linux', 'x86_64_legacy')
+          +platformLink(t.uos || 'UOS', 'linux', 'x86_64_legacy')
+          +platformLink(t.kylin || 'Kylin', 'linux', 'x86_64_legacy')
+      .platform-group
+        .platform-heading
+          +platformIcon('cpu')
+          span= t.linuxArchitectures
+        .platform-links
+          +platformLink(t.loongArch || 'LoongArch', 'linux', 'loong64', t.loongArchWorlds)
+          +platformLink('RISC-V', 'linux', 'riscv64', 'riscv64')
+          +platformLink('PowerPC', 'linux', 'ppc64le', t.powerPCFormat + ' (ppc64le)')

@@ -31,6 +31,15 @@ function switchArch (btn, arch) {
   })
 }
 
+function selectDownload (platform, arch) {
+  switchTab(platform)
+  const panel = document.querySelector('.download-panel.active')
+  if (!panel) return
+  const buttons = Array.from(panel.querySelectorAll('.arch-btn'))
+  const button = buttons.find(b => b.dataset.arch === arch) || buttons[0]
+  if (button) switchArch(button, button.dataset.arch)
+}
+
 function isAndroidDevice () {
   const u = navigator.userAgent.toLowerCase()
   const p = (navigator.platform || '').toLowerCase()
@@ -125,11 +134,23 @@ function firstPresentTab () {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  const requested = new URLSearchParams(window.location.search).get('platform')
+  const params = new URLSearchParams(window.location.search)
+  const requested = params.get('platform')
   const platforms = Array.from(document.querySelectorAll('.download-panel'), panel => panel.dataset.tab)
   const detected = detectOS()
   const initialTab = [requested, detected].find(platform => platforms.includes(platform))
-  switchTab(initialTab || firstPresentTab())
+  selectDownload(initialTab || firstPresentTab(), params.get('arch'))
+  // The same links on About and in new tabs use the URL parameters above.
+  document.querySelectorAll('.hero .platforms a').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+      event.preventDefault()
+      const params = new URL(link.href).searchParams
+      selectDownload(params.get('platform'), params.get('arch'))
+      document.querySelector('.download-tab-btn.active').focus({ preventScroll: true })
+      document.getElementById('downloads').scrollIntoView({ block: 'start' })
+    })
+  })
   document.querySelectorAll('.download-tab-btn').forEach(function (b) {
     b.addEventListener('click', function () { switchTab(this.getAttribute('data-tab')) })
   })

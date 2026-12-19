@@ -3,7 +3,7 @@
 .hero
   background var(--color-bg)
   color var(--color-text)
-  padding 50px 0 30px
+  padding 24px 0 40px
   position relative
   overflow hidden
 
@@ -49,9 +49,10 @@
   display inline-block
   line-height 0
   z-index 2
+  margin-bottom -20px
 
 .hero-tagline,
-.hero-supports,
+.hero .platforms,
 .hero-version,
 .hero-cta,
 .hero-badges
@@ -72,16 +73,10 @@
 .hero-tagline
   font-size 1.15rem
   color var(--color-text-secondary)
-  max-width 560px
+  max-width 720px
+  text-wrap balance
   margin-bottom 8px
   line-height 1.7
-
-.hero-supports
-  font-size 0.92rem
-  color var(--color-text-tertiary, var(--color-text-secondary))
-  max-width 640px
-  margin 0 0 14px
-  line-height 1.65
 
 .hero-version
   display inline-flex
@@ -116,6 +111,8 @@
 @media (min-width: 480px)
   .hero-cta
     flex-direction row
+    flex-wrap wrap
+    justify-content center
 
 .hero-btn
   display inline-flex
@@ -163,11 +160,11 @@
   height 22px
 
 @media (max-width: 479px)
-  .hero
-    padding 60px 0 70px
+  .hero-brand-stage
+    margin-bottom 0
+  .hero-version
+    margin-bottom 16px
   .hero h1
     font-size 1.8rem
   .hero-tagline
     font-size 1rem
-  .hero-supports
-    font-size 0.85rem

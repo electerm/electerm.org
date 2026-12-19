@@ -40,9 +40,10 @@ html(lang=langCode data-theme='dark')
             height='465'
           )
 
-          p.about-lead electerm is a <strong>free and open-source</strong> terminal/SSH/SFTP/telnet/serialport/RDP/VNC/Spice/ftp client for Linux, macOS, Windows, Android, HarmonyOS, and iOS.
+          p.about-lead electerm is a <strong>free and open-source</strong> terminal and client for SSH, SFTP, Telnet, serial ports, RDP, VNC, Spice, and FTP.
 
-          p.about-supports Besides mainstream Windows/macOS/Linux/Android/HarmonyOS/iOS, electerm also supports older systems — Ubuntu 18, Windows 7, macOS 10+, and special Chinese Linux distributions such as UOS, Kylin, and LoongArch (both old-world and new-world), as well as RISC-V (riscv64) and PowerPC 64-bit little-endian (ppc64le) Linux.
+          include ./parts/platforms
+          +platforms()
 
           p Built with web technologies (Electron, React, CSS), electerm combines a full-featured terminal emulator with a graphical SFTP file manager and multiple remote connection protocols in one app. The source code is available on <a href="https://github.com/electerm/electerm" target="_blank" rel="noreferrer">GitHub</a> (<a href="https://atomgit.com/electerm/electerm" target="_blank" rel="noreferrer">AtomGit mirror for CN users</a>) under the MIT License.
 
