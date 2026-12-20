@@ -134,9 +134,11 @@ html(lang=isCn ? 'zh-CN' : langCode data-page-lang=isCn ? 'zh' : 'en' data-theme
         p= isCn ? '免费开源终端客户端的教程、指南与深度文章。' : 'Tutorials, guides and deep-dives for the free and open-source terminal client.'
     section.blogs-section
       .container(align='center')
-        .lang-switcher
-          a(href='/blogs/' class=!isCn ? 'active' : '') EN
-          a(href='/blogs/cn/' class=isCn ? 'active' : '') 中文
+        include ./parts/list-search
+        +listSearch()
+          .lang-switcher
+            a(href='/blogs/' class=!isCn ? 'active' : '') EN
+            a(href='/blogs/cn/' class=isCn ? 'active' : '') 中文
         .blogs-grid
           each post in posts
             - var cardUrl = isCn ? `/blogs/${post.slug}/cn/` : `/blogs/${post.slug}/`

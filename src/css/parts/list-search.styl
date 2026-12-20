@@ -1,0 +1,52 @@
+.list-controls
+  display flex
+  align-items center
+  justify-content center
+  gap 16px
+
+  .lang-switcher
+    margin-bottom 0
+    flex-shrink 0
+
+  @media (max-width: 540px)
+    flex-direction column
+
+.list-search
+  position relative
+  width 100%
+  max-width 380px
+
+  svg
+    position absolute
+    left 14px
+    top 50%
+    transform translateY(-50%)
+    color var(--color-text-secondary)
+    pointer-events none
+
+  input
+    width 100%
+    height 42px
+    padding 0 12px 0 42px
+    font inherit
+    color var(--color-text)
+    background var(--color-bg)
+    border 1px solid var(--color-border)
+    border-radius var(--radius-md)
+
+    &::placeholder
+      color var(--color-text-secondary)
+
+    &:focus
+      outline 2px solid var(--color-primary)
+      outline-offset 2px
+
+.list-search-status
+  min-height 32px
+  line-height 32px
+  font-size 0.9rem
+  color var(--color-text-secondary)
+
+// The cards have explicit display rules that override the browser's hidden style.
+.blog-card[hidden], .video-card[hidden]
+  display none

@@ -113,7 +113,9 @@ html(lang=langCode data-theme='dark')
         p #{lang.lang.videosSubtitle}
     section.videos-section
       .container(align='center')
-        include ./parts/video-lang
+        include ./parts/list-search
+        +listSearch()
+          include ./parts/video-lang
         .videos-grid
           each video in videos
             - var videoSlug = video.videoSlug
