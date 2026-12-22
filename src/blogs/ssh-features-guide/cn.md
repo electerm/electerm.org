@@ -38,6 +38,8 @@ electerm 默认启用 **ssh-agent**：连接时读取 `$SSH_AUTH_SOCK`，`ssh-ag
 
 语义与 OpenSSH agent 转发一致，跳板链路同样生效。细节：[SSH Agent wiki](https://github.com/electerm/electerm/wiki/ssh-agent)。
 
+如果私钥保存在智能卡里，点击 **Keys / PKCS#11** 就能[为这个书签选择卡上的密钥](/blogs/pkcs11-smart-card/cn/)。
+
 ## 4. OpenSSH 证书认证
 
 人多了就别再分发 `authorized_keys`：服务器只信任 CA 一次，CA 签发的所有用户证书在有效期内自动可信——免分发、自带过期、集中吊销，还能限定 principals 与强制命令。

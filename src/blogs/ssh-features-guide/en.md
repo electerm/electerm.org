@@ -38,6 +38,8 @@ Electerm enables **ssh-agent** by default: on connect it tries `$SSH_AUTH_SOCK`,
 
 This mirrors OpenSSH agent forwarding semantics for hop chains. Details: [SSH Agent wiki](https://github.com/electerm/electerm/wiki/ssh-agent).
 
+If your private key lives on a smart card, use **Keys / PKCS#11** to [choose the card's key for this bookmark](/blogs/pkcs11-smart-card/).
+
 ## 4. OpenSSH certificate authentication
 
 For teams, certificates beat static `authorized_keys`: the server trusts a CA once, and every user cert signed by that CA works until its expiry — no key distribution, built-in revocation, principals and forced commands.
