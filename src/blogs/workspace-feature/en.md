@@ -94,7 +94,7 @@ Workspaces are a normal collection in electerm's local database, sitting next to
 
 **Overwriting does not rename.** As above, `overwrite` reuses the stored name. If you want the same arrangement under a new name, use **Save as new**.
 
-**A workspace only covers bookmark tabs.** It is not a session-restore feature. If you want the *terminal state* (scrollback, current directory) back after a reload, that is the separate **restore terminal session on reload** setting, and it works on the tab you had, not on a saved arrangement.
+**A workspace only covers bookmark tabs.** To keep scrollback when you reconnect in the same tab and let electerm try to return to your previous directory, enable [Restore terminal session on reload](/blogs/keep-terminal-output-on-reconnect/).
 
 ## Where next
 

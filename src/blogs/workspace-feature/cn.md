@@ -94,7 +94,7 @@ bannerScript: banner.js
 
 **覆盖不会改名。** 如上所述，`overwrite` 复用已存的名字。想用同一个布局换个名字，用 **Save as new**。
 
-**工作区只管书签标签。** 它不是会话恢复功能。如果你想在重新加载后拿回**终端状态**（回滚内容、当前目录），那是另一个设置 **restore terminal session on reload**，作用在你当时那个标签上，而不是某个存好的布局。
+**工作区只保存从书签打开的标签页。** 如果你想在重连后查看原标签页的输出，并让 electerm 尝试回到之前的工作目录，请开启[在重新加载时恢复终端会话](/blogs/keep-terminal-output-on-reconnect/cn/)。
 
 ## 接下来看
 
