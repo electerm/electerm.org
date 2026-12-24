@@ -53,9 +53,31 @@ section.downloads#downloads
 
     //- macOS
     .download-panel(data-tab='mac')
-      .download-grid
-        each obj in assets.mac.items
-          +dlCard(obj)
+      .arch-bar
+        button.arch-btn(data-arch='old') Old
+        button.arch-btn(data-arch='arm64') ARM64
+        button.arch-btn(data-arch='intel') Intel
+        button.arch-btn.active.default(data-arch='all') All
+      .arch-panel(data-arch='old')
+        .download-grid
+          each obj in assets.mac.old.items
+            +dlCard(obj)
+      .arch-panel(data-arch='arm64')
+        .download-grid
+          each obj in assets.mac.arm64.items
+            +dlCard(obj)
+      .arch-panel(data-arch='intel')
+        .download-grid
+          each obj in assets.mac.intel.items
+            +dlCard(obj)
+      .arch-panel.active(data-arch='all')
+        .download-grid
+          each obj in assets.mac.old.items
+            +dlCard(obj)
+          each obj in assets.mac.arm64.items
+            +dlCard(obj)
+          each obj in assets.mac.intel.items
+            +dlCard(obj)
 
       +altInstall([
         { name: 'Homebrew', cmd: 'brew install --cask electerm' },

@@ -36,7 +36,9 @@ function selectDownload (platform, arch) {
   const panel = document.querySelector('.download-panel.active')
   if (!panel) return
   const buttons = Array.from(panel.querySelectorAll('.arch-btn'))
-  const button = buttons.find(b => b.dataset.arch === arch) || buttons[0]
+  const button = buttons.find(b => b.dataset.arch === arch) ||
+    buttons.find(b => b.classList.contains('default')) ||
+    buttons[0]
   if (button) switchArch(button, button.dataset.arch)
 }
 

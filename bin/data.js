@@ -211,19 +211,23 @@ function createReleaseData () {
       prev.windows[archType].releaseNote = releaseNote
       prev.windows[archType].items.push(nr)
     } else if (cname.endsWith('.dmg')) {
-      // Add descriptions for macOS files
+      // Add descriptions and group macOS files by architecture
+      let macArch = 'intel'
       if (cname.includes('mac10')) {
+        macArch = 'old'
         nr.desc = 'for macOS 10.x'
       } else if (cname.includes('arm64') || cname.includes('apple-silicon')) {
+        macArch = 'arm64'
         nr.desc = 'for Apple Silicon Macs (M1, M2, etc.)'
       } else if (cname.includes('x64') || cname.includes('intel')) {
+        macArch = 'intel'
         nr.desc = 'for Intel Macs'
       } else {
         nr.desc = 'macOS disk image'
       }
-      prev.mac.releaseNote = releaseNote
-      prev.mac.releaseDate = dt
-      prev.mac.items.push(nr)
+      prev.mac[macArch].releaseNote = releaseNote
+      prev.mac[macArch].releaseDate = dt
+      prev.mac[macArch].items.push(nr)
     } else if (cname.includes('linux')) {
       const isLegacy = cname.includes('-legacy')
 
@@ -362,8 +366,18 @@ function createReleaseData () {
       }
     },
     mac: {
-      name: 'Mac OS x64',
-      items: []
+      old: {
+        name: 'Mac OS Old',
+        items: []
+      },
+      arm64: {
+        name: 'Mac OS ARM64',
+        items: []
+      },
+      intel: {
+        name: 'Mac OS Intel',
+        items: []
+      }
     },
     windows: {
       x64: {
