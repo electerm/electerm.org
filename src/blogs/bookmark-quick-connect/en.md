@@ -95,12 +95,15 @@ ssh://user:password@host:22
 telnet://user:password@192.168.1.100:23
 vnc://user@192.168.1.100:5900
 rdp://admin@192.168.1.100:3389
+electerm-remote://192.168.1.10:7443
 serial:///dev/tty.usbserial?baudRate=115200
 ftp://user:password@host:21
 https://192.168.1.1:8443
 electerm://user@host:22?type=ssh
 electerm://192.168.1.100?type=telnet
 ```
+
+For [Electerm Remote](/blogs/electerm-remote/), start sharing on the other computer first. The `electerm-remote://` example prompts for a password. A temporary link copied from the host already includes it, so share that link privately.
 
 Advanced: append `?title=core-switch&opts={"term":"xterm-256color"}` to set extra bookmark fields inline for that session only. `electerm://` links do the same thing from outside the app — click one and electerm opens the session directly.
 
