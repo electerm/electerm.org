@@ -33,35 +33,29 @@ function featurePrompt (scene) {
     pause () {
       window.clearTimeout(timer)
       timer = null
-    },
-    cancel () {
-      this.pause()
-      lines[index].line.classList.remove('current')
-      lines[0].line.classList.add('current')
-      lines[0].output.textContent = lines[0].letters.join('')
     }
   }
 }
 
 function animateScene (scene) {
   const tracks = [featurePrompt(scene)]
-  function loop (selector, keyframes, duration) {
-    tracks.push(scene.querySelector(selector).animate(keyframes, { duration, iterations: Infinity }))
+  function loop (selector, keyframes, duration, delay = 0) {
+    tracks.push(scene.querySelector(selector).animate(keyframes, { duration, delay, iterations: Infinity }))
   }
 
   loop('.city-windows', { opacity: [0.1, 1, 0.1] }, 5100)
   loop('.city-beacons', { opacity: [1, 0.3, 0.3, 1] }, 2200)
+  // Start partway along the waterfront so the train is visible on load.
   loop('.city-train', {
     transform: ['translateX(min(-180px, 240px - 50vw))', 'translateX(max(796px, 476px + 50vw))']
-  }, 16000)
+  }, 16000, -5600)
   loop('.city-ripples', { transform: ['translateX(0)', 'translateX(178px)'] }, 24000)
   return tracks
 }
 
 function initScene (scene) {
   const button = scene.querySelector('.hero-toggle')
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-  let playing = !reduced.matches
+  let playing = true
   let visible = true
   let tracks = []
 
@@ -78,12 +72,6 @@ function initScene (scene) {
   button.hidden = false
   button.addEventListener('click', () => {
     playing = !playing
-    update()
-  })
-  reduced.addEventListener('change', () => {
-    tracks.forEach(track => track.cancel())
-    tracks = []
-    playing = !reduced.matches
     update()
   })
   document.addEventListener('visibilitychange', update)
