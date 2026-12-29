@@ -1,25 +1,41 @@
 section.hero
-  #hero-anim
+  h1.sr-only= lang.lang.heroH1 || 'electerm'
+  .hero-scene
+    .hero-landscape(aria-hidden='true')
+      include ./hero-skyline
+    .hero-output(dir='ltr' aria-hidden='true')
+      each feature, i in ['MultiTabTerminal', 'RemoteFileEditing', 'CloudSync', 'AiAssistant', 'McpDeepLinks', 'GlobalHotkey']
+        - const label = lang.lang['feature' + feature + 'Title']
+        .hero-line(class=i === 0 ? 'current' : '')
+          span.hero-prompt ❯
+          bdi(data-feature=label)
+            span= label
+    button.hero-toggle(type='button' hidden aria-label=lang.lang.heroAnimation aria-pressed='false')
+      svg(viewBox='0 0 24 24' aria-hidden='true')
+        path.pause(d='M8 5v14M16 5v14')
+        path.play(d='M6 4v16l13-8z')
   .container
-    .hero-brand-stage
-      img.hero-logo(src=host + '/electerm.png', alt='electerm', fetchpriority='high')
-    h1.hero-title= lang.lang.heroH1 || 'electerm'
     p.hero-tagline(dir='auto')
       each part, index in desc.split('/')
         if index
           | /
           wbr
         = part
-    include ./platforms
-    +platforms()
-    .hero-version
-      span.dot
-      span Version #{version}
-      span(style='opacity:0.6;margin-left:4px') #{assets.windows.x64.releaseDate || assets.windows.arm64.releaseDate}
     .hero-cta
       a.hero-btn.hero-btn-primary(href='#downloads')
-        | Download #{version}
+        svg(viewBox='0 0 24 24' aria-hidden='true')
+          path(d='M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')
+        = lang.lang.downloadTitle
       a.hero-btn.hero-btn-secondary(href='#demo')
-        | #{lang.lang.heroTryDemo}
-      a.hero-btn.hero-btn-secondary(href='https://github.com/electerm/electerm', target='_blank', rel='noreferrer')
-        | #{lang.lang.heroViewOnGithub}
+        svg(viewBox='0 0 24 24' aria-hidden='true')
+          path(d='M6 5l7 7-7 7m7 0h7')
+        = lang.lang.heroTryDemo
+    .hero-meta
+      span.hero-version= version
+      span= assets.windows.x64.releaseDate || assets.windows.arm64.releaseDate
+      a(href='https://github.com/electerm/electerm' target='_blank' rel='noreferrer')
+        = lang.lang.heroViewOnGithub
+        svg(viewBox='0 0 24 24' aria-hidden='true')
+          path(d='M5 19 19 5M6 5h13v13')
+    include ./platforms
+    +platforms()

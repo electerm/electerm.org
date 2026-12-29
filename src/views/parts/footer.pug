@@ -44,15 +44,3 @@ footer.site-footer
         a(href='http://github.com/zxdong262', target='_blank', rel='noreferrer') GitHub
         a(href='https://html5beta.com/page/timeline.html', target='_blank', rel='noreferrer') #{lang.lang.footerResume}
   .watermark
-
-//- Importmap for three.js — consumed at runtime by the bundled hero module
-//- (src/js/parts/hero-3d-logo.js). Must appear before any module script that
-//- imports 'three'.
-script(type='importmap').
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-    }
-  }
-

@@ -27,15 +27,6 @@ if (entries.length === 0) {
   process.exit(0)
 }
 
-// Keep `three` (and its addons) external: it is resolved at runtime via the
-// importmap declared in footer.pug, so we never bundle the CDN module.
-const threeExternal = {
-  name: 'three-external',
-  setup (b) {
-    b.onResolve({ filter: /^three(\/.*)?$/ }, args => ({ path: args.path, external: true }))
-  }
-}
-
 const result = await build({
   entryPoints: entries,
   outdir: outDir,
@@ -45,7 +36,6 @@ const result = await build({
   entryNames: '[name].[hash]',
   chunkNames: 'chunk.[hash]',
   target: ['es2019'],
-  plugins: [threeExternal],
   metafile: true,
   logLevel: 'info'
 })

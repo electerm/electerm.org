@@ -1,0 +1,113 @@
+/* ===== Waterfront wordmark ===== */
+
+.hero-scene
+  --far-bank: #ce94a1
+  --near-bank: #766f9a
+  --cloud: #fff7d7
+  position relative
+  overflow hidden
+
+.hero-landscape
+  background linear-gradient(to bottom, #92c6ff, #e1e4ff 29%, #ffcebc 52%, #ffe6b5 76%, #95bddd 76%, var(--color-bg) 100%)
+
+:root[data-theme='dark'] .hero-scene
+  --far-bank: #65609b
+  --near-bank: #313a72
+  --cloud: #a28acc
+
+  .hero-landscape
+    background linear-gradient(to bottom, #0f172a, #233568 27%, #a674ae 47%, #ffa695 63%, #ffda9e 76%, #354176 76%, var(--color-bg) 100%)
+  .city-stars
+    opacity 1
+  .city-moon
+    opacity 1
+
+.hero-skyline
+  display block
+  width 122vw
+  max-width 1080px
+  height auto
+  position relative
+  left 50%
+  transform translateX(-50%)
+  overflow visible
+  color var(--color-bg)
+
+.city-stars, .city-moon
+  opacity .5
+
+.city-train
+  transform translateX(175px)
+
+.hero-output
+  display grid
+  justify-items center
+  align-items center
+  margin 0 12px
+  font-size clamp(15px, 3.8vw, 22px)
+  font-weight 600
+  line-height 1.5
+  font-family Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace
+  color var(--color-text)
+
+.hero-line
+  grid-area 1 / 1
+  display flex
+  align-items center
+  gap .6em
+  visibility hidden
+  &.current
+    visibility visible
+  bdi
+    display grid
+    text-align start
+    overflow-wrap anywhere
+    &::before, span
+      grid-area 1 / 1
+    &::before
+      content attr(data-feature)
+      visibility hidden
+      padding-inline-end .72em
+
+.hero-prompt
+  color var(--color-primary)
+
+.hero-line bdi span::after
+  content ''
+  display inline-block
+  vertical-align -.12em
+  margin-inline-start .22em
+  width .5em
+  height 1.1em
+  background var(--color-primary)
+
+.hero-toggle
+  position absolute
+  right unquote('max(12px, 50% - 568px)')
+  bottom 0
+  width 32px
+  height 32px
+  background transparent
+  color var(--color-text-secondary)
+  border none
+  border-radius 50%
+  font-size 16px
+  cursor pointer
+  &:hover, &:focus-visible
+    background var(--color-border-light)
+    color var(--color-primary)
+  svg
+    vertical-align middle
+  .pause
+    stroke-width 3
+  .play
+    fill currentColor
+  &[aria-pressed='true'] .play, &[aria-pressed='false'] .pause
+    display none
+
+@media (max-width: 639px)
+  .hero-output
+    margin 12px 42px 0
+  .hero-toggle
+    right 4px
+    bottom 0
