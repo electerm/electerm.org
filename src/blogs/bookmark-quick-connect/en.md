@@ -103,7 +103,7 @@ electerm://user@host:22?type=ssh
 electerm://192.168.1.100?type=telnet
 ```
 
-For [Electerm Remote](/blogs/electerm-remote/), start sharing on the other computer first. The `electerm-remote://` example prompts for a password. A temporary link copied from the host already includes it, so share that link privately.
+For [Electerm Remote](/blogs/electerm-remote/), start sharing on the other computer first. The `electerm-remote://` example prompts for a password. A temporary LAN link includes the password, so share it privately. For an internet invitation, enter the password sent separately and wait for the host to approve your connection.
 
 Advanced: append `?title=core-switch&opts={"term":"xterm-256color"}` to set extra bookmark fields inline for that session only. `electerm://` links do the same thing from outside the app — click one and electerm opens the session directly.
 

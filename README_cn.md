@@ -38,7 +38,7 @@ electerm 是一款开源终端，支持 SSH、SFTP、Telnet、串口、RDP、VNC
 - 可作为终端 / 文件管理器，或 SSH / SFTP / FTP / Telnet / 串口 / RDP / VNC / Spice 客户端使用
 - 支持 Windows 7+（X64/ARM64）、HarmonyOS、Android、iOS、macOS 10.15+（X64/arm64）、Linux（X64/arm64/armv7/LoongArch64/RISC-V/ppc64le）等，甚至兼容 glibc 2.17+ 的老系统
 - 全局快捷键切换窗口显隐（类似 guake，默认 `ctrl + 2`）
-- [Electerm Remote](https://electerm.org/blogs/electerm-remote/cn/) 支持在同一局域网内的两个 Electerm 桌面客户端之间共享桌面，可用鼠标和键盘远程控制，支持 720p、1080p 和 4K 画质
+- [Electerm Remote](https://electerm.org/blogs/electerm-remote/cn/) 支持通过局域网或互联网共享桌面，用鼠标和键盘远程控制，画质可选 720p、1080p 或 4K。通过互联网连接时，可选择官方服务或[自建服务器](https://github.com/electerm/electerm-remote-server)。
 - 多语言支持（含中、英、日、韩、俄、西、法等十余种语言）
 - 双击直接编辑远程小文件
 - 支持密码、公钥、SSH 代理、证书、一次性密码（OTP）和 NetBird 认证

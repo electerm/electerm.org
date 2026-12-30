@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "بروتوكولات الاتصال",
     "featureProtocolsDesc": "استخدم SSH أو Telnet أو المنفذ التسلسلي للطرفية، وSFTP أو FTP للملفات، وRDP أو VNC أو Spice لسطح المكتب البعيد.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "شارك سطح المكتب بين تطبيقَي Electerm للحاسوب على الشبكة المحلية نفسها وتحكم فيه بالفأرة ولوحة المفاتيح. اختر جودة 720p أو 1080p أو 4K أثناء الاتصال.",
+    "featureRemoteDesc": "شارك سطح المكتب عبر الشبكة المحلية أو الإنترنت وتحكم فيه بالفأرة ولوحة المفاتيح. استخدم الخدمة الرسمية أو خادمك الخاص للاتصال عبر الإنترنت. اختر جودة 720p أو 1080p أو 4K.",
     "featureSecureAuthTitle": "مصادقة SSH",
     "featureSecureAuthDesc": "سجّل الدخول بكلمة مرور أو مفتاح عام أو وكيل SSH أو شهادة أو كلمة مرور لمرة واحدة (OTP) أو NetBird.",
     "featureSmartCardTitle": "بطاقات PKCS#11 الذكية",

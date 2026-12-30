@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "Protocolos de conexão",
     "featureProtocolsDesc": "Funciona como terminal, gerenciador de arquivos e cliente SSH/SFTP/FTP/Telnet/porta serial/RDP/VNC/Spice em um único aplicativo.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "Compartilhe a área de trabalho entre dois aplicativos Electerm para desktop na mesma rede local e controle-a com o mouse e o teclado. Escolha entre 720p, 1080p e 4K durante a sessão.",
+    "featureRemoteDesc": "Compartilhe a área de trabalho pela rede local ou pela internet e controle-a com o mouse e o teclado. Para conexões pela internet, use o serviço oficial ou seu próprio servidor. Escolha entre 720p, 1080p e 4K.",
     "featureSecureAuthTitle": "Autenticação SSH",
     "featureSecureAuthDesc": "Use senha, chave pública, agente SSH, certificado, senha de uso único (OTP) ou NetBird.",
     "featureSmartCardTitle": "Cartões inteligentes PKCS#11",

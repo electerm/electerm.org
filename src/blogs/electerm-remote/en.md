@@ -1,16 +1,25 @@
 ---
-title: 'Share and Control a Desktop on Your LAN with Electerm Remote'
-description: Use Electerm Remote to help a teammate on the same network. Connect with a temporary link, control their desktop in a tab, and stop access when you’re done.
+title: 'Share a Desktop over a LAN or the Internet with Electerm Remote'
+description: Control a teammate’s desktop in an Electerm tab. Learn how to share over the internet with an invitation or connect directly on a LAN.
 date: 2026-12-28
-tags: [Electerm Remote, remote desktop, LAN, Quick Connect]
+tags: [Electerm Remote, remote desktop, LAN, Internet, Quick Connect]
 bannerScript: banner.js
 ---
 
 A teammate’s SSH bookmark keeps timing out. With **Electerm Remote**, you can open their desktop in a tab on your laptop, check the port together and try the connection again while they watch.
 
-The feature is new in [Electerm v7.0.6](https://github.com/electerm/electerm/releases/tag/v7.0.6). Both computers need the desktop app and a trusted local network. Your teammate’s computer (the **host**) and your laptop (the **viewer**) connect directly, so there’s no RDP or VNC server to set up.
+Both computers need the Electerm desktop app. Your teammate shares their screen from the **host** and you connect from the **viewer**. Use **LAN** (the default) on a trusted local network, or choose an internet connection when you’re on different networks.
 
-## Share the desktop with a temporary link
+## Share over the internet
+
+1. On the host, open **Settings → Electerm Remote**. Choose **Official** for a session of up to five minutes, or **Custom server** to use [your own server](https://github.com/electerm/electerm-remote-server).
+2. Keep **Temporary password** for a one-time invitation. To create a reusable link, set a **Static password**. Click **Start sharing**.
+3. Send the link and password separately. On the viewer, paste the link into **Quick Connect**, check the server address and enter the password.
+4. Approve the request on the host to start sharing. Every internet connection needs host approval, even with a saved link. Click **Stop sharing** when you’re done.
+
+For repeat visits, save the **Static link** in an **Electerm Remote** bookmark. A one-time invitation works for one connection attempt. If it fails, create a new invitation.
+
+## Share on a LAN with a temporary link
 
 **The link contains the host’s address and temporary password.** Anyone who can reach the host with that password can see the entire primary display and control the mouse and keyboard without another approval prompt. Close private windows first and send the link only to someone you trust.
 
@@ -21,7 +30,7 @@ The feature is new in [Electerm v7.0.6](https://github.com/electerm/electerm/rel
 
 One viewer can connect at a time. Open the SSH bookmark on the shared desktop and check the port. If the server listens on `2222` and the bookmark still says `22`, your teammate can watch you correct it and retry the connection.
 
-## What happens when you disconnect?
+### What happens when you disconnect on a LAN?
 
 Try **Disconnect** in the demo above. The viewer loses the picture, but the host goes back to **Waiting for connection**. You can reconnect with the same link until the temporary password changes.
 
@@ -29,7 +38,7 @@ The temporary password refreshes every 30 minutes. Your teammate can also click 
 
 When you’re done, ask your teammate to click **Stop sharing** on the host. This ends the session and stops new connections. If you’ve already disconnected, the button reads **Stop listening**. Check that the host status returns to **Ready**.
 
-## Save a computer you use often
+### Save a LAN computer you use often
 
 Suppose you connect to your lab PC every day. You can reuse its address even as the password changes. Try this in **Quick Connect**, substituting the IP and port shown on the host, then enter the current password when prompted.
 
@@ -45,9 +54,10 @@ The host still needs to be unlocked and listening. On your own PC, you can enabl
 
 ## If the desktop doesn’t appear
 
-- **Check the network.** Guest Wi-Fi may block connections between devices. Electerm uses TCP port `7443` by default to set up the connection and direct WebRTC traffic, including dynamic UDP ports, for the screen and input. There’s no relay.
+- **Over the internet**, check that both apps can reach the server and establish a direct or relayed WebRTC connection. You don’t need to expose port `7443` to the internet.
+- **On a LAN**, guest Wi-Fi may block connections between devices. Electerm uses TCP port `7443` by default to set up the connection and direct WebRTC traffic, including dynamic UDP ports, for the screen and input. LAN sessions use no relay.
 - **On a Mac host**, allow Electerm under **System Settings → Privacy & Security** in both **Accessibility** and [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/mchld6aa7d23/mac). Restart Electerm if prompted.
 - **On a Linux host**, use an X11 session with the XTest library (`libxtst6` on Ubuntu). Some Linux builds support viewing only.
 - **On a Windows host**, if you can see a window but can’t control it, check whether the user running Electerm has permission to interact with that app.
 
-The session carries screen video, mouse and keyboard input. Audio, clipboard sync and file transfer aren’t included. See the [Electerm Remote guide](https://github.com/electerm/electerm/blob/v7.0.6/src/docs/electerm-remote.md) for supported systems and keyboard layouts.
+The session carries screen video, mouse and keyboard input. Audio, clipboard sync and file transfer aren’t included. See the [Electerm Remote guide](https://github.com/electerm/electerm/blob/master/src/docs/electerm-remote.md) for supported systems and keyboard layouts.

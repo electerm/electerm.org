@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "Bağlantı protokolleri",
     "featureProtocolsDesc": "Tek bir uygulamada terminal, dosya yöneticisi ve SSH/SFTP/FTP/Telnet/seri port/RDP/VNC/Spice istemcisi olarak çalışır.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "Aynı yerel ağdaki iki Electerm masaüstü uygulaması arasında masaüstünüzü paylaşın. Fare ve klavyeyle uzaktan kontrol edin. Oturum sırasında 720p, 1080p veya 4K kalitesini seçin.",
+    "featureRemoteDesc": "Masaüstünüzü yerel ağ veya internet üzerinden paylaşın, fare ve klavyeyle kontrol edin. İnternet bağlantıları için resmî hizmeti veya kendi sunucunuzu kullanın. 720p, 1080p veya 4K görüntü kalitesini seçin.",
     "featureSecureAuthTitle": "SSH kimlik doğrulaması",
     "featureSecureAuthDesc": "Parola, açık anahtar, SSH aracısı, sertifika, tek kullanımlık parola (OTP) veya NetBird ile oturum açın.",
     "featureSmartCardTitle": "PKCS#11 akıllı kartları",

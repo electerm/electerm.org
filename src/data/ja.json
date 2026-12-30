@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "接続プロトコル",
     "featureProtocolsDesc": "SSH、Telnet、シリアル接続でターミナルを利用し、SFTP、FTP でファイルを管理できます。リモートデスクトップは RDP、VNC、Spice に対応しています。",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "同じ LAN 上の 2 台の PC で Electerm デスクトップ版を使って画面を共有し、マウスとキーボードで操作できます。接続中に画質を 720p、1080p、4K から選べます。",
+    "featureRemoteDesc": "LAN またはインターネット経由でデスクトップを共有し、マウスとキーボードで操作できます。インターネット接続には公式サービスまたは自分で用意したサーバーを使えます。画質は 720p、1080p、4K から選べます。",
     "featureSecureAuthTitle": "SSH 認証",
     "featureSecureAuthDesc": "パスワード、公開鍵、SSH エージェント、証明書、ワンタイムパスワード（OTP）、NetBird に対応しています。",
     "featureSmartCardTitle": "PKCS#11 スマートカード",

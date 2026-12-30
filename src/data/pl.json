@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "Protokoły połączeń",
     "featureProtocolsDesc": "Działa jako terminal, menedżer plików i klient SSH/SFTP/FTP/Telnet/portu szeregowego/RDP/VNC/Spice w jednej aplikacji.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "Udostępnij pulpit między dwiema aplikacjami komputerowymi Electerm w tej samej sieci LAN. Steruj myszą i klawiaturą. W trakcie sesji wybierz jakość 720p, 1080p lub 4K.",
+    "featureRemoteDesc": "Udostępniaj pulpit w sieci LAN lub przez internet i steruj nim za pomocą myszy i klawiatury. Do połączeń internetowych użyj oficjalnej usługi lub własnego serwera. Wybierz jakość 720p, 1080p lub 4K.",
     "featureSecureAuthTitle": "Uwierzytelnianie SSH",
     "featureSecureAuthDesc": "Użyj hasła, klucza publicznego, agenta SSH, certyfikatu, hasła jednorazowego (OTP) lub NetBird.",
     "featureSmartCardTitle": "Karty inteligentne PKCS#11",
