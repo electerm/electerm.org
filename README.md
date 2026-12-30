@@ -37,17 +37,21 @@ electerm is an open-source terminal that supports SSH, SFTP, Telnet, serial conn
 
 - Works as a terminal / file manager or an SSH / SFTP / FTP / Telnet / serialport / RDP / VNC / Spice client
 - Supports Windows 7+ (X64/ARM64), HarmonyOS, Android, iOS, macOS 10.15+ (X64/arm64), Linux (X64/arm64/armv7/LoongArch64/RISC-V/ppc64le), and even older systems with glibc 2.17+
-- Global hotkey to toggle window visibility (similar to guake, default `ctrl + 2`)
-- Multi-platform support (Linux / macOS / Windows)
-- Multi-language support (Chinese, English, Japanese, Korean, Russian, Spanish, French, and more)
-- Double-click to directly edit small remote files
-- Public key + password authentication
+- [Electerm Remote](https://electerm.org/blogs/electerm-remote/) shares a desktop between two Electerm desktop apps on a LAN, with mouse and keyboard control and 720p, 1080p or 4K video
+- Global hotkey to show or hide the window (default `Ctrl+2`)
+- Community translations via [electerm-locales](https://github.com/electerm/electerm-locales)
+- Double-click to edit small remote files
+- Authentication with passwords, public keys, SSH agents, certificates, one-time passwords (OTP) and NetBird
+- [PKCS#11 smart cards](https://electerm.org/blogs/pkcs11-smart-card/) for SSH through an SSH agent
+- XMODEM file transfers over serial connections
 - Zmodem (rz, sz) and Trzsz (trz/tsz) support
-- SSH tunnel and global / session proxy support
-- Terminal background image and transparent window
-- Quick commands, UI / terminal themes
+- SSH tunnels, jump hosts and global or per-session HTTP, HTTPS or SOCKS proxies
+- Terminal background images and window transparency on macOS and Windows
+- Quick commands, automatic triggers and custom themes for the UI and terminal
+- Multiple windows, tabs and split panes with quick input to one terminal or mirrored input across all terminals
 - Sync bookmarks / themes / quick commands to GitHub / Gitee secret gist, WebDAV, a custom server, or electerm cloud
-- Integrated AI assistant for command suggestions, script writing, explaining selected content, image attachments, multiple saved configs, and creating bookmarks / themes; Agent mode with manual / auto approval can run tasks, create themes / quick commands / bookmarks, and update app settings
+- The AI assistant suggests commands, writes scripts, explains selected output and creates bookmarks and themes. It supports OpenAI Chat Completions, OpenAI Responses and Anthropic Messages.
+- Save multiple AI configurations and attach images. In agent mode, choose manual or automatic approval for terminal tasks, theme and bookmark creation, quick commands and settings changes.
 - MCP (Model Context Protocol) widget for AI assistant and external tool integration — start from the GUI or at launch with `--mcp` / `--mcp-config-file`
 - Deep link support, e.g. `ssh://user@host:22`, `telnet://192.168.2.31:34554`
 - Command-line usage

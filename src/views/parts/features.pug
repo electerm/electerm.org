@@ -1,55 +1,40 @@
-section.features
+section.features#features(aria-labelledby='features-title' dir=langCode === 'ar' ? 'rtl' : undefined)
+  - const copy = lang.lang
   .container
-    .section-header
-      h2 #{lang.lang.featuresTitle}
-      p #{lang.lang.featuresSubtitle}
+    .feature-heading
+      h2#features-title= copy.featuresTitle
+      button.feature-toggle(type='button' hidden data-expand=copy.featuresExpand data-collapse=copy.featuresCollapse)
+        svg(width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' aria-hidden='true')
+          path(d='M4 6l4-4 4 4M4 10l4 4 4-4')
+        span= copy.featuresExpand
     .features-grid
-      .feature-card
-        .feature-icon ⚡
-        h3 #{lang.lang.featureAllInOneTitle}
-        p #{lang.lang.featureAllInOneDesc}
-      .feature-card
-        .feature-icon 🔐
-        h3 #{lang.lang.featureSecureAuthTitle}
-        p #{lang.lang.featureSecureAuthDesc}
-      .feature-card
-        .feature-icon 🤖
-        h3 #{lang.lang.featureAiAssistantTitle}
-        p #{lang.lang.featureAiAssistantDesc}
-        a.feature-link(href='https://ai.electerm.org', target='_blank', rel='noreferrer') #{lang.lang.featureAiAssistantLink}
-      .feature-card
-        .feature-icon 📁
-        h3 #{lang.lang.featureRemoteFileEditingTitle}
-        p #{lang.lang.featureRemoteFileEditingDesc}
-      .feature-card
-        .feature-icon 🖥️
-        h3 #{lang.lang.featureMultiTabTerminalTitle}
-        p #{lang.lang.featureMultiTabTerminalDesc}
-      .feature-card
-        .feature-icon 🔥
-        h3 #{lang.lang.featureGlobalHotkeyTitle}
-        p #{lang.lang.featureGlobalHotkeyDesc}
-      .feature-card
-        .feature-icon 🎨
-        h3 #{lang.lang.featureThemesCustomizationTitle}
-        p #{lang.lang.featureThemesCustomizationDesc}
-      .feature-card
-        .feature-icon 🌐
-        h3 #{lang.lang.featureMultiLanguageTitle}
-        p #{lang.lang.featureMultiLanguageDesc}
-      .feature-card
-        .feature-icon 🔗
-        h3 #{lang.lang.featureMcpDeepLinksTitle}
-        p #{lang.lang.featureMcpDeepLinksDesc}
-      .feature-card
-        .feature-icon ☁️
-        h3 #{lang.lang.featureCloudSyncTitle}
-        p #{lang.lang.featureCloudSyncDesc}
-      .feature-card
-        .feature-icon 📎
-        h3 #{lang.lang.featureZmodemTrzszTitle}
-        p #{lang.lang.featureZmodemTrzszDesc}
-      .feature-card
-        .feature-icon 📦
-        h3 #{lang.lang.featureCrossPlatformTitle}
-        p #{lang.lang.featureCrossPlatformDesc}
+      each items, group in featureGroups
+        .feature-group(class='feature-' + group)
+          .feature-lead
+            .feature-art(aria-hidden='true')
+              svg(width='320' height='140' viewBox='0 0 320 140')
+                use(href='/features.svg#' + group)
+            h3= copy['features' + group]
+          .feature-list
+            each item in items
+              - const title = copy['feature' + item.key + 'Title']
+              details
+                summary
+                  svg.feature-icon(width='20' height='20' aria-hidden='true')
+                    use(href='/features.svg#' + item.key)
+                  span= title
+                  svg.feature-chevron(width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' aria-hidden='true')
+                    path(d='M3.5 6l4.5 4.5L12.5 6')
+                .feature-body
+                  p= copy['feature' + item.key + 'Desc']
+                  if item.key === 'DeepLinks'
+                    code ssh://user@host:22
+                    code telnet://192.168.2.31:34554
+                  if item.key === 'Cli'
+                    code electerm user@example.com
+                  if item.blog || item.url
+                    - const href = item.url || '/blogs/' + item.blog + (langCode.startsWith('zh') ? '/cn/' : '/')
+                    - const label = item.label ? copy[item.label] : copy.headerDocs
+                    a(href=href aria-label=label + ' — ' + title)= label + ' ↗'
+                  if item.key === 'AiAssistant'
+                    a(href='https://ai.electerm.org' target='_blank' rel='noreferrer')= copy.featureAiAssistantLink

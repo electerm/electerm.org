@@ -1,6 +1,7 @@
 // About page.
 import '../parts/site.js'
 import '../parts/header.js'
+import '../parts/features.js'
 import '../parts/legacy-linux.js'
 import { copyText } from '../parts/copy.js'
 

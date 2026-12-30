@@ -27,6 +27,7 @@ html(lang=langCode data-theme='dark')
         ]
       }
   body
+    - const hasFeatures = true
     include ./parts/header
     main.about-page
       .container
@@ -47,31 +48,9 @@ html(lang=langCode data-theme='dark')
 
           p Built with web technologies (Electron, React, CSS), electerm combines a full-featured terminal emulator with a graphical SFTP file manager and multiple remote connection protocols in one app. The source code is available on <a href="https://github.com/electerm/electerm" target="_blank" rel="noreferrer">GitHub</a> (<a href="https://atomgit.com/electerm/electerm" target="_blank" rel="noreferrer">AtomGit mirror for CN users</a>) under the MIT License.
 
-          h2 Features
-
-          ul
-            li Works as a terminal/file manager or SSH/SFTP/FTP/telnet/serialport/RDP/VNC/Spice client
-            li Supports Windows 7+ (x64/ARM64), macOS 10.15+ (x64/arm64), Linux (x64/arm64/armv7/LoongArch64/RISC-V/ppc64le), Android, iOS, HarmonyOS, including older Linux with glibc 2.17+ (UOS, Kylin, Ubuntu 18.04, etc.)
-            li Global hotkey to toggle window visibility (similar to Guake, default <code>Ctrl+2</code>)
-            li Multi-platform (Linux, macOS, Windows, Android, HarmonyOS, iOS)
-            li <strong>14+ languages</strong> via community translations — contributions welcome at <a href="https://github.com/electerm/electerm-locales" target="_blank" rel="noreferrer">electerm-locales</a>
-            li Double-click to directly edit remote files
-            li Authentication with publicKey + password
-            li Zmodem (rz/sz) file transfer
-            li SSH tunnel support
-            li <a href="https://github.com/trzsz/trzsz" target="_blank" rel="noreferrer">Trzsz</a> (trz/tsz) support, similar to rz/sz and compatible with tmux
-            li Transparent window (macOS, Windows)
-            li Terminal background image
-            li Global/session proxy
-            li Quick commands
-            li UI/terminal theme customization
-            li Sync bookmarks/themes/quick commands to GitHub/Gitee secret gist, WebDAV, custom server, or electerm cloud
-            li Quick input to one or all terminals
-            li AI assistant integration (supporting all major LLM API formats — OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages) for command suggestions, script writing, explaining selected terminal content, image attachments, and multiple saved configs; Agent mode runs tasks with manual/auto approval and can create themes, quick commands and bookmarks, and update app settings
-            li MCP (Model Context Protocol) widget for AI assistants and external tools integration — start from the GUI or at launch with <code>--mcp</code> / <code>--mcp-config-file</code>; see <a href="https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide" target="_blank" rel="noreferrer">MCP Widget Usage Guide</a>
-            li Deep link support: open connections via URLs like <code>telnet://192.168.2.31:34554</code> or <code>ssh://user@host:22</code>
-            li Command line usage — see <a href="https://github.com/electerm/electerm/wiki/Command-line-usage" target="_blank" rel="noreferrer">wiki</a>
-
+      include ./parts/features
+      .container
+        .about-content
           h2 Quick Links
 
           .about-links-grid
