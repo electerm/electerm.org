@@ -1,9 +1,11 @@
-header.site-header
+header.site-header(class=hasFeatures ? 'with-features' : '')
   .container.header-inner
     a.header-logo(href='/')
       img(src=host + '/electerm.png', alt='electerm')
 
     nav.header-nav
+      if hasFeatures
+        a(href='#features')= lang.lang.featuresTitle
       a(href='https://cloud.electerm.org', target='_blank', rel='noreferrer') #{lang.lang.headerElectermOnline}
       a(href='/blogs/' data-lang-blog-link) #{lang.lang.headerBlog}
       a(href='https://docs.electerm.org', target='_blank', rel='noreferrer') #{lang.lang.headerDocs}
@@ -51,6 +53,8 @@ header.site-header
           line(x1='3' y1='18' x2='21' y2='18')
 
 nav.mobile-nav
+  if hasFeatures
+    a(href='#features')= lang.lang.featuresTitle
   a(href='#demo') #{lang.lang.headerDemo}
   a(href='https://cloud.electerm.org', target='_blank', rel='noreferrer') #{lang.lang.headerElectermOnline}
   a(href='/blogs/' data-lang-blog-link) #{lang.lang.headerBlog}

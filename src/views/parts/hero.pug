@@ -4,7 +4,7 @@ section.hero
     .hero-landscape(aria-hidden='true')
       include ./hero-skyline
     .hero-output(dir='ltr' aria-hidden='true')
-      each feature, i in ['MultiTabTerminal', 'RemoteFileEditing', 'CloudSync', 'AiAssistant', 'McpDeepLinks', 'GlobalHotkey']
+      each feature, i in ['MultiTabTerminal', 'RemoteFileEditing', 'CloudSync', 'AiAssistant', 'Mcp', 'DeepLinks', 'Remote', 'GlobalHotkey']
         - const label = lang.lang['feature' + feature + 'Title']
         .hero-line(class=i === 0 ? 'current' : '')
           span.hero-prompt ❯

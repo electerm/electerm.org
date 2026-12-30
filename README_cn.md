@@ -38,16 +38,19 @@ electerm 是一款开源终端，支持 SSH、SFTP、Telnet、串口、RDP、VNC
 - 可作为终端 / 文件管理器，或 SSH / SFTP / FTP / Telnet / 串口 / RDP / VNC / Spice 客户端使用
 - 支持 Windows 7+（X64/ARM64）、HarmonyOS、Android、iOS、macOS 10.15+（X64/arm64）、Linux（X64/arm64/armv7/LoongArch64/RISC-V/ppc64le）等，甚至兼容 glibc 2.17+ 的老系统
 - 全局快捷键切换窗口显隐（类似 guake，默认 `ctrl + 2`）
-- 多平台支持（Linux / macOS / Windows）
+- [Electerm Remote](https://electerm.org/blogs/electerm-remote/cn/) 支持通过局域网或互联网共享桌面，用鼠标和键盘远程控制，画质可选 720p、1080p 或 4K。通过互联网连接时，可选择官方服务或[自建服务器](https://github.com/electerm/electerm-remote-server)。
 - 多语言支持（含中、英、日、韩、俄、西、法等十余种语言）
 - 双击直接编辑远程小文件
-- 公钥 + 密码认证
-- 支持 Zmodem（rz、sz）与 Trzsz（trz/tsz）
-- 支持 SSH 隧道、全局 / 会话代理
-- 终端背景图、透明窗口
-- 快捷命令、UI / 终端主题
+- 支持密码、公钥、SSH 代理、证书、一次性密码（OTP）和 NetBird 认证
+- 可通过 SSH 代理使用 [PKCS#11 智能卡](https://electerm.org/blogs/pkcs11-smart-card/cn/) 登录
+- 支持 Zmodem（rz、sz）与 Trzsz（trz/tsz），串口会话支持 XMODEM 文件传输
+- 支持 SSH 隧道、跳板机、全局 / 会话级 HTTP、HTTPS 和 SOCKS 代理
+- 终端背景图、透明窗口（macOS 和 Windows）
+- 快捷命令、自动触发器、UI / 终端主题
+- 支持多窗口、多标签与分屏，可向单个终端快速输入，或向所有终端同步输入
 - 书签 / 主题 / 快捷命令可同步至 GitHub / Gitee 私密 Gist、WebDAV、自定义服务器或 electerm 云
-- 集成 AI 助手，辅助命令建议、脚本编写、解释选中内容、图片附件、多套已保存配置、创建书签与主题；Agent 模式支持手动 / 自动审批，可执行任务、创建主题 / 快捷命令 / 书签并修改应用设置
+- 集成 AI 助手，支持 OpenAI Chat Completions、OpenAI Responses 和 Anthropic Messages，可推荐命令、编写脚本、解释选中的终端输出、创建书签和主题。
+- 支持保存多套 AI 配置、添加图片附件。Agent 模式可执行终端任务、创建主题、快捷命令和书签、修改应用设置，并支持手动或自动审批。
 - 支持 MCP（Model Context Protocol）组件，便于 AI 助手与外部工具集成，可在界面中启动或用 `--mcp` / `--mcp-config-file` 参数随启动开启
 - 支持深链（deep link），如 `ssh://user@host:22`、`telnet://192.168.2.31:34554`
 - 支持命令行调用

@@ -7,6 +7,9 @@ initTheme()
 
 // Lang dropdown: close when clicking outside of it.
 document.addEventListener('click', function (e) {
+  const anchor = e.target.closest('.mobile-nav a[href^="#"]')
+  if (anchor) anchor.closest('.mobile-nav').classList.remove('open')
+
   const dd = document.querySelector('.lang-dropdown')
   if (dd && !dd.contains(e.target)) dd.classList.remove('open')
 })

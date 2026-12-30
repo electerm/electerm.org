@@ -17,7 +17,7 @@ html(lang=langCode data-theme='dark')
         "@type": "WebSite",
         "name": "electerm",
         "url": "#{host}",
-        "description": "Free and open-sourced terminal/ssh/sftp/telnet/serialport/RDP/VNC/Spice/ftp client (linux, mac, win, android, harmonyOS)",
+        "description": "Free and open-sourced terminal/ssh/sftp/telnet/serialport/RDP/VNC/Spice/ftp client (linux, mac, win, android, harmonyOS, iOS)",
         "inLanguage": "#{langCode}"
       }
     script(type='application/ld+json').
@@ -25,7 +25,7 @@ html(lang=langCode data-theme='dark')
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "electerm",
-        "description": "Free and open-sourced terminal/ssh/sftp/telnet/serialport/RDP/VNC/Spice/ftp client (linux, mac, win, android, harmonyOS)",
+        "description": "Free and open-sourced terminal/ssh/sftp/telnet/serialport/RDP/VNC/Spice/ftp client (linux, mac, win, android, harmonyOS, iOS)",
         "url": "#{host}",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows, macOS, Linux, Android, HarmonyOS, iOS",
@@ -52,14 +52,7 @@ html(lang=langCode data-theme='dark')
           "@type": "CreativeWork",
           "url": "https://github.com/electerm/electerm/wiki"
         },
-        "featureList": [
-          "SSH client",
-          "Telnet client",
-          "Serial port connection",
-          "SFTP file transfer",
-          "Multi-tab terminal",
-          "Theme customization"
-        ]
+        "featureList": !{JSON.stringify(Object.values(featureGroups).flat().map(item => lang.lang['feature' + item.key + 'Title'])).replace(/</g, '\\u003c')}
       }
     script(type='application/ld+json').
       {
@@ -80,6 +73,7 @@ html(lang=langCode data-theme='dark')
         ]
       }
   body
+    - const hasFeatures = true
     include ./parts/header
     main
       include ./parts/hero
