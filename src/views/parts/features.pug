@@ -6,7 +6,7 @@ section.features#features(aria-labelledby='features-title' dir=langCode === 'ar'
       button.feature-toggle(type='button' hidden data-expand=copy.featuresExpand data-collapse=copy.featuresCollapse)
         svg(width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='currentColor' stroke-width='1.6' aria-hidden='true')
           path(d='M4 6l4-4 4 4M4 10l4 4 4-4')
-        span= copy.featuresExpand
+        span= copy.featuresCollapse
     .features-grid
       each items, group in featureGroups
         .feature-group(class='feature-' + group)
@@ -18,7 +18,7 @@ section.features#features(aria-labelledby='features-title' dir=langCode === 'ar'
           .feature-list
             each item in items
               - const title = copy['feature' + item.key + 'Title']
-              details
+              details(open)
                 summary
                   svg.feature-icon(width='20' height='20' aria-hidden='true')
                     use(href='/features.svg#' + item.key)
