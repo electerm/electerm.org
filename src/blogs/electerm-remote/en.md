@@ -12,16 +12,16 @@ Both computers need the Electerm desktop app. Your teammate shares their screen 
 
 ## Share over the internet
 
-1. On the host, open **Settings → Electerm Remote**. Choose **Official** for a session of up to five minutes, or **Custom server** to use [your own server](https://github.com/electerm/electerm-remote-server).
+1. On the host, open **Settings → Electerm Remote**. Choose **remote.electerm.org** for a session of up to five minutes, or **Custom server** to use [your own server](https://github.com/electerm/electerm-remote-server).
 2. Keep **Temporary password** for a one-time invitation. To create a reusable link, set a **Static password**. Click **Start sharing**.
-3. Send the link and password separately. On the viewer, paste the link into **Quick Connect**, check the server address and enter the password.
-4. Approve the request on the host to start sharing. Every internet connection needs host approval, even with a saved link. Click **Stop sharing** when you’re done.
+3. Send the full link and the password separately to someone you trust. On the viewer, paste the link into **Quick Connect**, check the server address and enter the password.
+4. Click inside the shared desktop to use the mouse and keyboard. When you’re done, click **Stop sharing** on the host.
 
 For repeat visits, save the **Static link** in an **Electerm Remote** bookmark. A one-time invitation works for one connection attempt. If it fails, create a new invitation.
 
 ## Share on a LAN with a temporary link
 
-**The link contains the host’s address and temporary password.** Anyone who can reach the host with that password can see the entire primary display and control the mouse and keyboard without another approval prompt. Close private windows first and send the link only to someone you trust.
+**The link contains the host’s address and temporary password.** Anyone who can reach the host with that password can see the entire primary display and control the mouse and keyboard. Close private windows first and send the link only to someone you trust.
 
 1. **On the host**, unlock the desktop and click the monitor icon in Electerm’s left sidebar, or open **Settings → Electerm Remote**.
 2. Keep the default **Temporary password**. Under **LAN**, choose the private IPv4 address the viewer can reach. Click **Start sharing**.

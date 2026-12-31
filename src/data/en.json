@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "Connection protocols",
     "featureProtocolsDesc": "Use SSH, Telnet or a serial port for terminal sessions, SFTP or FTP for files, and RDP, VNC or Spice for remote desktops.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "Share and control a desktop over a LAN or the internet with your mouse and keyboard. Use the official service or your own server for internet sessions. Choose 720p, 1080p or 4K.",
+    "featureRemoteDesc": "Share and control a desktop over a LAN or the internet with your mouse and keyboard. For internet sessions, use a password-protected one-time or reusable link from remote.electerm.org or your own server. Choose 720p, 1080p or 4K.",
     "featureSecureAuthTitle": "SSH authentication",
     "featureSecureAuthDesc": "Sign in with a password, public key, SSH agent, certificate, one-time password (OTP) or NetBird.",
     "featureSmartCardTitle": "PKCS#11 smart cards",

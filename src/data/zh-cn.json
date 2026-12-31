@@ -38,7 +38,7 @@
     "featureProtocolsTitle": "连接协议",
     "featureProtocolsDesc": "通过 SSH、Telnet 或串口连接终端，通过 SFTP 或 FTP 管理文件，通过 RDP、VNC 或 Spice 访问远程桌面。",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "通过局域网或互联网共享桌面，用鼠标和键盘远程控制。跨网连接可选择官方服务或自建服务器。支持 720p、1080p 和 4K 画质。",
+    "featureRemoteDesc": "通过局域网或互联网共享桌面，用鼠标和键盘远程控制。通过互联网连接时，remote.electerm.org 和自建服务器都支持一次性链接和可重复使用的链接，两种链接均受密码保护。支持 720p、1080p 和 4K 画质。",
     "featureSecureAuthTitle": "SSH 认证",
     "featureSecureAuthDesc": "支持密码、公钥、SSH 代理、证书、一次性密码（OTP）和 NetBird。",
     "featureSmartCardTitle": "PKCS#11 智能卡",

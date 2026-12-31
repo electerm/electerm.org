@@ -37,7 +37,7 @@ electerm is an open-source terminal that supports SSH, SFTP, Telnet, serial conn
 
 - Works as a terminal / file manager or an SSH / SFTP / FTP / Telnet / serialport / RDP / VNC / Spice client
 - Supports Windows 7+ (X64/ARM64), HarmonyOS, Android, iOS, macOS 10.15+ (X64/arm64), Linux (X64/arm64/armv7/LoongArch64/RISC-V/ppc64le), and even older systems with glibc 2.17+
-- [Electerm Remote](https://electerm.org/blogs/electerm-remote/) lets you share and control a desktop over a LAN or the internet at 720p, 1080p or 4K. Use the official service or [host your own server](https://github.com/electerm/electerm-remote-server) for internet sessions.
+- [Electerm Remote](https://electerm.org/blogs/electerm-remote/) lets you share and control a desktop over a LAN or the internet at 720p, 1080p or 4K. For internet sessions, create a password-protected one-time or reusable link on `remote.electerm.org` or [your own server](https://github.com/electerm/electerm-remote-server).
 - Global hotkey to show or hide the window (default `Ctrl+2`)
 - Community translations via [electerm-locales](https://github.com/electerm/electerm-locales)
 - Double-click to edit small remote files

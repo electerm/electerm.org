@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "Protokol koneksi",
     "featureProtocolsDesc": "Berfungsi sebagai terminal, manajer file, dan klien SSH/SFTP/FTP/Telnet/port serial/RDP/VNC/Spice dalam satu aplikasi.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "Bagikan desktop melalui LAN atau internet dan kendalikan dengan mouse dan keyboard. Untuk koneksi internet, gunakan layanan resmi atau server sendiri. Pilih kualitas 720p, 1080p, atau 4K.",
+    "featureRemoteDesc": "Bagikan desktop melalui LAN atau internet dan kendalikan dengan mouse dan keyboard. Untuk koneksi internet, buat tautan sekali pakai atau tautan yang bisa digunakan kembali di remote.electerm.org atau server sendiri. Keduanya dilindungi kata sandi. Pilih kualitas 720p, 1080p, atau 4K.",
     "featureSecureAuthTitle": "Autentikasi SSH",
     "featureSecureAuthDesc": "Masuk dengan kata sandi, kunci publik, agen SSH, sertifikat, kata sandi sekali pakai (OTP), atau NetBird.",
     "featureSmartCardTitle": "Kartu pintar PKCS#11",

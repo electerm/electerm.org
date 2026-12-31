@@ -38,7 +38,7 @@
     "featureProtocolsTitle": "連線協定",
     "featureProtocolsDesc": "透過 SSH、Telnet 或序列埠連線至終端機，使用 SFTP 或 FTP 管理檔案，並透過 RDP、VNC 或 Spice 存取遠端桌面。",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "透過區域網路或網際網路共享桌面，使用滑鼠和鍵盤遠端控制。透過網際網路連線時，可選用官方服務或自架伺服器。支援 720p、1080p 和 4K 畫質。",
+    "featureRemoteDesc": "透過區域網路或網際網路共享桌面，使用滑鼠和鍵盤遠端控制。透過網際網路連線時，remote.electerm.org 和自架伺服器都支援一次性連結和可重複使用的連結，兩種連結皆受密碼保護。支援 720p、1080p 和 4K 畫質。",
     "featureSecureAuthTitle": "SSH 驗證",
     "featureSecureAuthDesc": "支援密碼、公鑰、SSH 代理程式、憑證、一次性密碼（OTP）及 NetBird。",
     "featureSmartCardTitle": "PKCS#11 智慧卡",

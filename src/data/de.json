@@ -35,7 +35,7 @@
     "featureProtocolsTitle": "Verbindungsprotokolle",
     "featureProtocolsDesc": "Funktioniert als Terminal, Dateimanager und SSH/SFTP/FTP/Telnet/Seriellport/RDP/VNC/Spice-Client in einer App.",
     "featureRemoteTitle": "Electerm Remote",
-    "featureRemoteDesc": "Teilen Sie einen Desktop im LAN oder über das Internet und steuern Sie ihn mit Maus und Tastatur. Nutzen Sie für Internetverbindungen den offiziellen Dienst oder einen eigenen Server. Wählen Sie zwischen 720p, 1080p und 4K.",
+    "featureRemoteDesc": "Teilen Sie einen Desktop im LAN oder über das Internet und steuern Sie ihn mit Maus und Tastatur. Für Verbindungen über das Internet erstellen Sie auf remote.electerm.org oder Ihrem eigenen Server einen passwortgeschützten Link zur einmaligen oder wiederholten Nutzung. Wählen Sie zwischen 720p, 1080p und 4K.",
     "featureSecureAuthTitle": "SSH-Authentifizierung",
     "featureSecureAuthDesc": "Melden Sie sich mit Passwort, öffentlichem Schlüssel, SSH-Agent, Zertifikat, Einmalpasswort (OTP) oder NetBird an.",
     "featureSmartCardTitle": "PKCS#11-Smartcards",

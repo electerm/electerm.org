@@ -103,7 +103,7 @@ electerm://user@host:22?type=ssh
 electerm://192.168.1.100?type=telnet
 ```
 
-使用 [Electerm Remote](/blogs/electerm-remote/cn/) 时，先在另一台电脑上启动共享。按上面 `electerm-remote://` 的示例填写地址，连接时会提示输入密码。局域网临时链接已包含密码，请只私发给信任的人。通过互联网邀请链接连接时，输入对方单独发送的密码，等待主机确认。
+使用 [Electerm Remote](/blogs/electerm-remote/cn/) 时，先在另一台电脑上启动共享。按上面 `electerm-remote://` 的示例填写地址，连接时会提示输入密码。局域网临时链接已包含密码，请只私发给信任的人。通过互联网连接时，将一次性链接或固定链接完整粘贴到**快速连接**，然后输入对方单独发送的密码。
 
 进阶：在后面拼 `?title=核心交换机&opts={"term":"xterm-256color"}`，可以给这次会话 inline 指定额外书签字段。`electerm://` 链接同理，在 app 外面点一下就直接打开会话。
 
