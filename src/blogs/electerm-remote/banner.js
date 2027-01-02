@@ -99,7 +99,7 @@ export function initBanners (doc = document) {
   for (const host of doc.querySelectorAll(`[data-eb-banner-src="${path}"]`)) {
     if (host.querySelector('.eb-remote')) continue
     const hero = host.dataset.ebBanner === 'hero'
-    const header = `<div class="remote-demo">${cn ? '局域网共享演示' : 'LAN session demo'}<span role="status"></span></div>`
+    const header = `<div class="remote-demo">${cn ? 'Electerm Remote 演示' : 'Electerm Remote demo'}<span role="status"></span></div>`
     const button = hero ? '<button type="button"></button>' : ''
     host.innerHTML = `<style>${css}</style><div class="eb-remote" data-state="sharing">
       ${hero ? header : ''}

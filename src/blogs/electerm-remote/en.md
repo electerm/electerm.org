@@ -1,23 +1,43 @@
 ---
 title: 'Share a Desktop over a LAN or the Internet with Electerm Remote'
-description: Control a teammate’s desktop in an Electerm tab. Learn how to share over the internet with an invitation or connect directly on a LAN.
+description: Control a teammate’s desktop in an Electerm tab. Share over the internet through remote.electerm.org or your own server, or connect directly on a LAN.
 date: 2026-12-28
-tags: [Electerm Remote, remote desktop, LAN, Internet, Quick Connect]
+tags: [Electerm Remote, remote desktop, LAN, Internet, Quick Connect, Custom server]
 bannerScript: banner.js
 ---
 
 A teammate’s SSH bookmark keeps timing out. With **Electerm Remote**, you can open their desktop in a tab on your laptop, check the port together and try the connection again while they watch.
 
-Both computers need the Electerm desktop app. Your teammate shares their screen from the **host** and you connect from the **viewer**. Use **LAN** (the default) on a trusted local network, or choose an internet connection when you’re on different networks.
+Both computers need the Electerm desktop app. Your teammate shares their screen from the **host** and you connect from the **viewer**. Use **LAN** (the default) on a trusted local network, or connect over the internet through **remote.electerm.org** or [your own server](https://github.com/electerm/electerm-remote-server).
 
 ## Share over the internet
 
-1. On the host, open **Settings → Electerm Remote**. Choose **remote.electerm.org** for a session of up to five minutes, or **Custom server** to use [your own server](https://github.com/electerm/electerm-remote-server).
-2. Keep **Temporary password** for a one-time invitation. To create a reusable link, set a **Static password**. Click **Start sharing**.
-3. Send the full link and the password separately to someone you trust. On the viewer, paste the link into **Quick Connect**, check the server address and enter the password.
-4. Click inside the shared desktop to use the mouse and keyboard. When you’re done, click **Stop sharing** on the host.
+Both computers need an Electerm version with internet support. A server introduces the two apps; screen video and input then use a direct WebRTC connection when the network allows it, or a relay when it doesn’t.
 
-For repeat visits, save the **Static link** in an **Electerm Remote** bookmark. A one-time invitation works for one connection attempt. If it fails, create a new invitation.
+- **remote.electerm.org** is the free service. A session lasts up to five minutes. Everyone shares ten simultaneous sessions and 100 GB of server traffic per UTC day; direct connections don’t count toward that traffic. Per-IP limits can shorten a session. When a limit is reached, try again after 00:00 UTC or use your own server.
+- **Custom server** is [Electerm Remote Server](https://github.com/electerm/electerm-remote-server) on a machine you control. The default Docker Compose setup serves secure WebSockets on TCP port `8443` and handles its own certificate, so you don’t need a domain name or a reverse proxy. You set its session and traffic limits.
+
+### Start sharing
+
+1. On the host, open **Settings → Electerm Remote**. Choose **remote.electerm.org**, or choose **Custom server** and enter the server’s address and port, for example `203.0.113.10:8443`. For a server behind a reverse proxy with a public certificate, enter its hostname instead; the port defaults to `443`.
+2. Keep **Temporary password** for a one-time invitation. To create a reusable link, set a **Static password** (12–256 characters) and click **Save password**. Choose **Static password + Temporary password** if you want the reusable link to also accept a temporary password. Click **Start sharing**.
+3. On a custom server with a self-signed certificate, Electerm shows a **SHA256** fingerprint. Compare it with the **Server public key fingerprint** printed when the server started, and click **Trust and remember** only if they match. The server stays in **Trusted servers**, and invitations from it carry the fingerprint so the viewer checks it automatically.
+4. Send the full link and the password separately to someone you trust. On the viewer, paste the link into **Quick Connect**, check the server address and enter the password. The session starts automatically once Electerm verifies the password; the host doesn’t need to approve it.
+5. Click inside the shared desktop to use the mouse and keyboard. On the host, **Settings → Electerm Remote** lists current connections under **Sessions**; click **Disconnect** to drop one viewer and keep listening. Click **Stop sharing** to end the session and stop listening.
+
+An internet link never contains the password. A reusable link looks like `electerm-remote://server:port/host/…`; from a self-signed server it ends with `#sha256=…`. Keep that part when you copy the link, because the viewer uses it to check the server. One-time invitations use `/join/…` and work for one connection attempt; if it fails, create a new invitation.
+
+With a static link, the host resumes listening after a failed login or when the viewer disconnects, and **Stop sharing** takes it offline. A waiting invitation expires after ten minutes by default, and authentication and setup have a 60-second deadline. After a timeout or the session limit, click **Start sharing** again to reuse the same link.
+
+Locking the host doesn’t stop sharing: existing sessions stay connected and new viewers can still connect with a valid password. Use **Stop sharing** or **Stop listening** to end access. If **Start listening when Electerm opens** is on, an internet host starts accepting viewers as soon as Electerm opens.
+
+### Save an internet computer you use often
+
+A static link can be saved. On the viewer, choose **New bookmark** in the session toolbar, or create an **Electerm Remote** bookmark and paste the full static link into its **Host** field. Give it a name and optionally enter the static password; leave the password blank to be asked on each connection. The toolbar never copies the password you used. A one-time invitation cannot be bookmarked.
+
+### If you replace a custom server’s key
+
+If Electerm blocks the connection because the server’s key changed, check with the server operator first. After confirming an intentional replacement, open **Settings → Electerm Remote → Custom server → Trusted servers**, click **Forget** on the old key, then reconnect and verify the new fingerprint. Ask the host for a fresh link and update any bookmarks that contain the old fingerprint.
 
 ## Share on a LAN with a temporary link
 
@@ -54,7 +74,7 @@ The host still needs to be unlocked and listening. On your own PC, you can enabl
 
 ## If the desktop doesn’t appear
 
-- **Over the internet**, check that both apps can reach the server and establish a direct or relayed WebRTC connection. You don’t need to expose port `7443` to the internet.
+- **Over the internet**, check that both apps can reach the server and establish a direct or relayed WebRTC connection. You don’t need to expose port `7443` to the internet. If a limit notice appears, the daily traffic allowance resets at 00:00 UTC, a session limit means the host can start sharing again, and a full server means try later or use your own. For a custom server, check that its TCP port (for example `8443`) is open from both networks.
 - **On a LAN**, guest Wi-Fi may block connections between devices. Electerm uses TCP port `7443` by default to set up the connection and direct WebRTC traffic, including dynamic UDP ports, for the screen and input. LAN sessions use no relay.
 - **On a Mac host**, allow Electerm under **System Settings → Privacy & Security** in both **Accessibility** and [Screen & System Audio Recording](https://support.apple.com/guide/mac-help/mchld6aa7d23/mac). Restart Electerm if prompted.
 - **On a Linux host**, use an X11 session with the XTest library (`libxtst6` on Ubuntu). Some Linux builds support viewing only.
